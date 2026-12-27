@@ -145,6 +145,11 @@ def check_handout(page):
     text = check_output(["pdftotext", str(pdf), "-"], text=True)
     pages = [part for part in text.split("\f") if part.strip()]
     assert len(pages) == 14
+    safety = page.inner_text("#lab-safety")
+    for term in ("instructor supervision", "isolated", "low-voltage", "current-limited"):
+        assert term in safety
+    for sheet in (pages[0], pages[11]):
+        assert safety in " ".join(sheet.split())
     schedule = page.locator(".lesson .section-meta").all_text_contents()[:11]
     for lesson, meta in zip(pages[1:12], schedule):
         assert meta.replace(" · ", " / ") in lesson

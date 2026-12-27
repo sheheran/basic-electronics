@@ -1,0 +1,590 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Practical Electronics: Chapter 2, Foundations of DC Electronics"><title>Practical Electronics | Chapter 02</title><style>
+:root{color-scheme:light;--ink:#14283b;--muted:#52677a;--blue:#195f9f;--line:#dbe4eb;--bg:#f4f7fa;--dark:#102638;--mint:#67e8c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+button,input,select{font:inherit}
+button,a,input,select{touch-action:manipulation}
+a{color:var(--blue)}
+button{cursor:pointer;border:1px solid #9ab2c8;border-radius:7px;padding:.45rem .8rem;background:white;color:var(--ink);font-weight:650}
+button:hover{background:#e6f0fa}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d38b25;outline-offset:3px}
+[hidden]{display:none!important}
+.top{height:64px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:#fff;border-bottom:1px solid var(--line);gap:12px}
+.brand{text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.025em}
+.brand span{color:#7f9eb6}
+.top-actions{display:flex;align-items:center;gap:14px}
+.pdf-link{font-size:.9rem}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:26px 32px 60px}
+aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+.aside-title{font-size:.76rem;letter-spacing:.1em;font-weight:800;padding:10px 12px}
+.aside-title span{float:right;color:var(--muted)}
+nav a{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.88rem;line-height:1.35}
+nav a span{min-width:28px;font-variant-numeric:tabular-nums;color:#3978a9;font-weight:700}
+nav a:hover,nav a.active{background:#e2edf7;color:#174f82}
+aside .aside-foot{font-size:.75rem;color:var(--muted);padding:10px 12px}
+main{min-width:0;max-width:980px}
+.hero{padding:clamp(24px,5vw,55px);background:linear-gradient(130deg,#e6f0fa,#fff 75%);border:1px solid #d4e3ef;border-radius:16px}
+.eyebrow,.section-meta,.demo-label{font-size:.73rem;letter-spacing:.13em;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.07;letter-spacing:-.05em;margin:.6rem 0 1rem}
+h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.25;letter-spacing:-.025em;margin:.4rem 0 1rem}
+h3{font-size:1.13rem;margin:1.35rem 0 .5rem}
+p{margin:.65rem 0 1rem}
+.hero p{font-size:1.15rem;max-width:600px;color:var(--muted)}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:1.5rem 0}
+.hero-meta span{border-left:2px solid #90b2cf;padding-left:9px}
+.start{display:inline-block;background:#195f9f;color:white;text-decoration:none;padding:.65rem 1rem;border-radius:7px;font-weight:700}
+.intro,.lesson{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px);margin:22px 0}
+.small,.ref,figcaption{font-size:.86rem;color:var(--muted)}
+.ref{border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
+.equation{font-family:Cambria,"Times New Roman",serif;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;background:#edf4fa;border-left:3px solid #377cb6;border-radius:4px;padding:12px 16px;margin:12px 0;overflow-wrap:anywhere}
+.equation sub,.equation sup{font-size:.72em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.91rem;display:block;overflow-x:auto}
+thead,tbody{width:100%}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eaf1f7;color:#214766;font-weight:700}
+tr:nth-child(even) td{background:#f8fafc}
+figure{margin:18px 0;border:1px solid var(--line);padding:12px;border-radius:9px}
+figure svg{width:100%;max-height:360px;display:block}
+figcaption{margin:8px 4px 0}
+.demo{background:var(--dark);color:#eef7ff;border-radius:12px;padding:22px;margin:22px 0}
+.demo-label{color:var(--mint)}
+.demo h3{font-size:1.35rem;margin:.4rem 0 1rem}
+.demo .small{color:#b5c9d9}
+.demo button{background:#203c51;color:#f2f8ff;border-color:#54768d}
+.demo button:hover,.demo button[aria-pressed=true]{background:#286451;border-color:#67e8c4}
+.demo input,.demo select{background:#19354a;color:white;border:1px solid #63849a;border-radius:5px;padding:7px;min-width:0}
+.demo input[type=range]{padding:0;accent-color:var(--mint);width:100%}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.controls label,.demo>label{display:flex;flex-direction:column;gap:5px}
+.range{display:block!important;margin:12px 0}
+.range span{display:flex;justify-content:space-between}
+.range output{color:var(--mint);font-weight:700}
+.readout{display:block;font-size:1.3rem;font-weight:750;color:inherit;margin:14px 0;font-variant-numeric:tabular-nums}
+.demo .readout{color:var(--mint)}
+.demo svg{max-width:100%;display:block}
+.demo table th{background:#23485d;color:white}
+.demo table td{background:transparent!important;border-color:#36566a}
+.demo tr.active td{background:#286451!important}
+footer{font-size:.85rem;color:var(--muted);padding:16px}
+.present-bar{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:22px;padding:12px;z-index:6}
+.presenting .shell{display:block;max-width:1120px;padding-bottom:90px}
+.presenting main{max-width:none}
+.presenting aside,.presenting .hero,.presenting .intro,.presenting footer{display:none}
+.presenting .lesson{animation:appear .2s ease-out}
+.presenting .lesson h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}
+to{opacity:1;transform:none}
+}
+@media(max-width:780px){.shell{display:block;padding:14px}
+.top{padding:0 12px}
+.brand{font-size:.9rem}
+.top-actions{gap:8px}
+.pdf-link{font-size:.78rem}
+aside{position:static;max-height:none;margin-bottom:14px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav a{font-size:.78rem;padding:6px}
+.aside-foot{display:none}
+.demo{padding:14px}
+.hero{padding:25px}
+th,td{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+@media print{.top,aside,.hero .start,.present-bar,[data-web-only]{display:none!important}
+.shell{display:block;padding:0}
+.lesson{border:0;break-inside:auto}
+.lesson[hidden]{display:block!important}
+figure,table,.equation{break-inside:avoid}
+body{background:white}
+.hero{background:white}
+}
+
+
+.presenting .lesson {font-size:clamp(1rem,1.6vw,1.45rem)}
+
+.presenting .lesson :is(table,.equation,button,input,select) {font-size:1em}
+
+.presenting figure svg {max-height:540px}
+
+.presenting :is(.small,.ref,figcaption) {font-size:.9em}
+
+.presenting :focus {scroll-margin-block:95px}
+
+
+
+</style><link rel="stylesheet" href="dc.css"></head><body><header class="top"><a class="brand" href="#top">PE<span> / </span>Practical Electronics</a><div class="top-actions"><a href="../../handouts/chapter-02.pdf" class="pdf-link">PDF handout</a><button id="mode" type="button" aria-pressed="false">Present</button></div></header><div class="shell"><aside><div class="aside-title">CHAPTER 02 <span>5 HOURS</span></div><nav aria-label="Chapter contents"><a href="#s-2-1" data-nav="0"><span>2.1</span>Atomic structure and electric charge</a>
+<a href="#s-2-2" data-nav="1"><span>2.2</span>Conventional current and electron flow</a>
+<a href="#s-2-3" data-nav="2"><span>2.3</span>Voltage, current, resistance and electrical potential</a>
+<a href="#s-2-4" data-nav="3"><span>2.4</span>Basic circuit structure and schematic symbols</a>
+<a href="#s-2-5" data-nav="4"><span>2.5</span>Ohm's Law</a>
+<a href="#s-2-6" data-nav="5"><span>2.6</span>Electrical energy, power and Watt's Law</a>
+<a href="#s-2-7" data-nav="6"><span>2.7</span>Series circuits</a>
+<a href="#s-2-8" data-nav="7"><span>2.8</span>Parallel circuits</a>
+<a href="#s-2-9" data-nav="8"><span>2.9</span>Series-parallel circuits</a>
+<a href="#s-2-10" data-nav="9"><span>2.10</span>Voltage and current divider circuits</a>
+<a href="#s-2-11" data-nav="10"><span>2.11</span>Kirchhoff's Current Law (KCL)</a>
+<a href="#s-2-12" data-nav="11"><span>2.12</span>Kirchhoff's Voltage Law (KVL)</a>
+<a href="#s-2-13" data-nav="12"><span>2.13</span>Open circuits, short circuits and overloads</a>
+<a href="#s-2-14" data-nav="13"><span>2.14</span>Unintentional voltage drops</a>
+<a href="#lab" data-nav="14"><span></span>Supervised laboratory exercises</a>
+<a href="#assessment" data-nav="15"><span></span>Assessment and discussion</a>
+<a href="#summary" data-nav="16"><span></span>Summary and equation sheet</a>
+<a href="#references" data-nav="17"><span></span>Textbook references</a></nav><p class="aside-foot"><a href="../../index.html">← Chapter 1</a> · 50-hour course</p></aside>
+<main id="top"><noscript><p>Study mode is available offline. Enable JavaScript for presentation mode, demonstrations and answer review.</p></noscript><div class="hero"><div class="eyebrow">FOUNDATION / CHAPTER 02</div>
+<h1>Foundations of<br>DC electronics</h1><p>Follow current through a circuit, predict a meter reading and trace the cause of a voltage drop.</p>
+<div class="hero-meta"><span>14 sections</span><span>5 teaching hours</span><span>6 interactive activities</span></div>
+<a class="start" href="#s-2-1">Start learning ↓</a>
+<p class="back"><a href="../../index.html">← Chapter 1 · Basic mathematics and digital logic</a></p></div>
+<div class="intro"><h2>Learning outcomes</h2><p>At the end of this chapter, students should be able to:</p>
+<p>• Explain voltage, current, resistance, charge flow and reference potential.</p>
+<p>• Interpret DC circuit diagrams and identify nodes, branches and loops.</p>
+<p>• Calculate current, voltage, resistance, power and energy.</p>
+<p>• Analyse series, parallel and combined resistive networks.</p>
+<p>• Design a basic voltage divider and calculate the effect of an attached load.</p>
+<p>• Apply Kirchhoff's current and voltage laws to simple networks.</p>
+<p>• Distinguish open circuits, short circuits, overloads and excessive voltage drops using expected measurements.</p>
+<p>• Compare calculated and measured results in a supervised low-voltage circuit.</p><p class="small">Unless otherwise stated, circuits are steady-state DC, sources and conductors are ideal, and resistors are linear. All worked examples are original. The 0 V node is a circuit reference, not necessarily protective earth. Numerical industrial examples are calculations, not laboratory instructions.</p></div>
+<section id="s-2-1" class="lesson" data-index="0" data-minutes="5"><div class="section-meta">SECTION 2.1 · 5 MIN</div><h2>Atomic structure and electric charge</h2>
+<p>Electrical conduction in metals results from the net drift of mobile electrons under an applied electric field. Protons and neutrons are located in the atomic nucleus; electrons carry negative charge.</p>
+<p>• <strong>Conductors:</strong> Relatively high conductivity, e.g. copper and aluminium.</p>
+<p>• <strong>Insulators:</strong> Very low conductivity, e.g. PVC and glass.</p>
+<p>• <strong>Semiconductors:</strong> Conductivity can be controlled, e.g. silicon.</p>
+<p>Electric charge is measured in coulombs (C). For constant current:</p>
+<div class="equation">Q = It</div>
+<p>One ampere corresponds to one coulomb of charge passing a cross-section per second. Material properties, resistivity and temperature effects are covered in Chapter 4.</p>
+<p class="ref"><strong>References:</strong> R1 §§1.1–1.2, printed p. 2; R2 Chapter 12 review, pp. 287–288.</p>
+</section>
+<section id="s-2-2" class="lesson" data-index="1" data-minutes="10"><div class="section-meta">SECTION 2.2 · 10 MIN</div><h2>Conventional current and electron flow</h2>
+<p>Direct current (DC) maintains a single direction, although its magnitude need not be constant. A battery or regulated DC supply establishes a potential difference between its terminals.</p>
+<p>Conventional current is defined in the direction positive charge would move. In the metallic external circuit supplying a passive load, conventional current flows from positive to negative, while electrons drift in the opposite direction.</p>
+
+<figure id="fig-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.1 — Conventional current and electron flow along the top conductor of a DC circuit. Conventional current circulates clockwise; electron drift in the metallic external path is counterclockwise." font-family="Arial, sans-serif" font-size="15"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">DC</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text><path d="M85 55 H264 M336 55 H495 V165 H85" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="264" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="300" y="37" text-anchor="middle" fill="#18364c">R</text><path d="M150 29 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="202" y="34" text-anchor="start" fill="#18364c">I</text><path d="M195 83 h-42 m9 -5 l-9 5 9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="205" y="88" text-anchor="start" fill="#18364c">Electron drift</text><circle cx="300" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="300" y="187" text-anchor="middle" fill="#18364c">0 V</text></svg>
+<figcaption>Figure 2.1 — Conventional current and electron flow along the top conductor of a DC circuit. Conventional current circulates clockwise; electron drift in the metallic external path is counterclockwise.</figcaption></figure>
+<p>For circuit calculations, use conventional current throughout. Electrons are not consumed by the resistor; energy is transferred to the resistor.</p>
+<p class="ref"><strong>References:</strong> R1 §§1.1–1.3, pp. 2–3; R2 Chapter 12 review, pp. 287–288.</p>
+</section>
+<section id="s-2-3" class="lesson" data-index="2" data-minutes="20"><div class="section-meta">SECTION 2.3 · 20 MIN</div><h2>Voltage, current, resistance and electrical potential</h2>
+<table><thead><tr><th>Quantity</th><th>Definition</th><th>Symbol</th><th>SI unit</th></tr>
+</thead><tbody><tr><td>Charge</td><td>Quantity of electric charge</td><td>Q</td><td>Coulomb (C)</td></tr>
+<tr><td>Current</td><td>Rate of charge transfer</td><td>I</td><td>Ampere (A)</td></tr>
+<tr><td>Voltage</td><td>Electric potential difference between two points</td><td>V</td><td>Volt (V)</td></tr>
+<tr><td>Resistance</td><td>Opposition to conduction, quantified by voltage/current for a linear resistor</td><td>R</td><td>Ohm (Ω)</td></tr>
+<tr><td>Energy</td><td>Energy transferred or converted</td><td>E</td><td>Joule (J)</td></tr>
+</tbody></table>
+<p>For constant current and a fixed potential difference:</p>
+<div class="equation">I = Q/t, V = E/Q, R = V/I</div>
+<p>Use seconds for time, coulombs for charge and joules for energy. Divide only by nonzero values. Voltage exists between two points. A node voltage is expressed relative to a chosen reference node.</p>
+<div class="equation">V<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub></div>
+<p><strong>Worked example:</strong> A node A is at 12 V and node B at 4 V relative to 0 V.</p>
+<div class="equation">V<sub>AB</sub> = 12 − 4 = 8 V, V<sub>BA</sub> = − 8 V</div>
+<p>A current of 0.5 A passing for 20 s transfers:</p>
+<div class="equation">Q = 0.5 × 20 = 10 C</div>
+<p>A source's electromotive force (EMF) represents energy supplied per unit charge. A real source's terminal voltage can fall under load because of internal resistance.</p>
+<p class="ref"><strong>References:</strong> R1 §§1.1, 1.3–1.5, pp. 2–5; R2 Chapter 12 review, pp. 287–288.</p>
+</section>
+<section id="s-2-4" class="lesson" data-index="3" data-minutes="10"><div class="section-meta">SECTION 2.4 · 10 MIN</div><h2>Basic circuit structure and schematic symbols</h2>
+<p>A circuit consists of a source, conducting paths and a load. Switches and protective devices control or interrupt current.</p>
+<p>• <strong>Node:</strong> Electrically connected points treated as one potential in an ideal conductor.</p>
+<p>• <strong>Branch:</strong> A path between two nodes, containing one or more elements.</p>
+<p>• <strong>Loop:</strong> A closed path through the circuit.</p>
+<p>• <strong>Polarity:</strong> Reference orientation for a voltage measurement.</p>
+<p>• <strong>Reference node:</strong> The node assigned 0 V.</p>
+
+<figure id="fig-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.2 — Complete source-switch-load circuit." font-family="Arial, sans-serif" font-size="15"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">Vs</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text><path d="M85 55 H319 M391 55 H495 V165 H85" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="180" cy="55" r="4" fill="white" stroke="#18364c" stroke-width="2"/><circle cx="224" cy="55" r="4" fill="white" stroke="#18364c" stroke-width="2"/><text x="202" y="32" text-anchor="middle" fill="#18364c">S1 closed</text><rect x="319" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="355" y="37" text-anchor="middle" fill="#18364c">R1</text><text x="355" y="94" text-anchor="middle" fill="#18364c">Load</text><circle cx="300" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="300" y="187" text-anchor="middle" fill="#18364c">0 V</text></svg>
+<figcaption>Figure 2.2 — Complete source-switch-load circuit.</figcaption></figure>
+
+<figure id="fig-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" role="img" aria-label="Schematic symbols — no dot at a crossing means no connection." font-family="Arial, sans-serif" font-size="15"><path d="M20 40 H58 M58 20 V60 M70 29 V51 M70 40 H115 M152 40 H184 M256 40 H285 M310 40 H335 L369 18 M375 40 H413 M448 40 H545" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="184" y="31" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><circle cx="335" cy="40" r="4" fill="white" stroke="#18364c" stroke-width="2"/><circle cx="375" cy="40" r="4" fill="white" stroke="#18364c" stroke-width="2"/><circle cx="448" cy="40" r="4" fill="white" stroke="#18364c" stroke-width="2"/><circle cx="545" cy="40" r="4" fill="white" stroke="#18364c" stroke-width="2"/><text x="42" y="24" text-anchor="middle" fill="#18364c">+</text><text x="86" y="24" text-anchor="middle" fill="#18364c">−</text><path d="M25 125 H115 M157 125 H274 M215 95 V150 M310 125 H405 M358 95 V150 M450 125 H540" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="116" width="60" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><path d="M40 125 H100" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="215" cy="125" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><circle cx="495" cy="125" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="495" y="111" text-anchor="middle" fill="#18364c">0 V</text><path d="M152 215 h38 M230 215 h38" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="210" cy="215" r="20" fill="white" stroke="#18364c" stroke-width="2"/><text x="210" y="220" text-anchor="middle" fill="#18364c">V</text><path d="M312 215 h38 M390 215 h38" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="370" cy="215" r="20" fill="white" stroke="#18364c" stroke-width="2"/><text x="370" y="220" text-anchor="middle" fill="#18364c">A</text><text x="65" y="82" text-anchor="middle" fill="#18364c">Cell</text><text x="220" y="82" text-anchor="middle" fill="#18364c">Resistor</text><text x="360" y="82" text-anchor="middle" fill="#18364c">Open</text><text x="495" y="82" text-anchor="middle" fill="#18364c">Closed</text><text x="70" y="172" text-anchor="middle" fill="#18364c">Fuse F1</text><text x="215" y="172" text-anchor="middle" fill="#18364c">Junction</text><text x="358" y="172" text-anchor="middle" fill="#18364c">Crossing</text><text x="495" y="172" text-anchor="middle" fill="#18364c">Reference</text><text x="210" y="258" text-anchor="middle" fill="#18364c">Voltmeter</text><text x="370" y="258" text-anchor="middle" fill="#18364c">Ammeter</text></svg>
+<figcaption>Schematic symbols — no dot at a crossing means no connection.</figcaption></figure>
+<table><thead><tr><th>Symbol</th><th>Function</th></tr>
+</thead><tbody><tr><td>DC cell/battery (long and short plates)</td><td>DC source</td></tr>
+<tr><td>Resistor (rectangle)</td><td>Load or current limiting</td></tr>
+<tr><td>Open/closed switch</td><td>Interrupts/completes a path</td></tr>
+<tr><td>Fuse (label F1)</td><td>Overcurrent protective element</td></tr>
+<tr><td>Wire and filled junction dot</td><td>Electrical connection</td></tr>
+<tr><td>Crossing wires without a junction</td><td>No electrical connection</td></tr>
+<tr><td>0 V reference</td><td>Circuit potential reference</td></tr>
+<tr><td>Voltmeter, ammeter (circle V or A)</td><td>Measurement</td></tr>
+</tbody></table>
+<p>A voltmeter is connected across two nodes. An ammeter is inserted in series with the intended current path. Resistance is measured with the circuit de-energized, and components isolated where parallel paths would affect the result. See supervised practical section for precautions.</p>
+<p class="ref"><strong>References:</strong> R1 §2.1, p. 52; R2 Chapter 12 review, pp. 287–288.</p>
+</section>
+<section id="s-2-5" class="lesson" data-index="4" data-minutes="20"><div class="section-meta">SECTION 2.5 · 20 MIN</div><h2>Ohm's Law</h2>
+<p>For an ohmic element at substantially constant physical conditions (particularly temperature), voltage is directly proportional to current:</p>
+<div class="equation">V = IR</div>
+<div class="equation">I = V/R, R = V/I</div>
+<p>The voltage-current characteristic of a linear resistor is a straight line through the origin. Resistance is the slope when voltage is plotted vertically against current.</p>
+<table><thead><tr><th>I (mA)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+</thead><tbody><tr><td>V (V), R = 1 kΩ</td><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+</tbody></table>
+
+<figure id="fig-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 218" role="img" aria-label="Figure 2.3 — V–I characteristic of a 1 kΩ resistor." font-family="Arial, sans-serif" font-size="15"><path d="M80 18 V165 H508" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="8" y="100" text-anchor="start" fill="#18364c">V (V)</text><text x="533" y="209" text-anchor="end" fill="#18364c">I (mA)</text><path d="M80 165 L480 25" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 165 v5 M80 165 h-5" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="80" y="186" text-anchor="middle" fill="#18364c">0</text><text x="64" y="170" text-anchor="end" fill="#18364c">0</text><circle cx="80" cy="165" r="3" fill="#18364c" stroke="#18364c" stroke-width="2"/><path d="M160 165 v5 M80 137 h-5" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="160" y="186" text-anchor="middle" fill="#18364c">2</text><text x="64" y="142" text-anchor="end" fill="#18364c">2</text><circle cx="160" cy="137" r="3" fill="#18364c" stroke="#18364c" stroke-width="2"/><path d="M240 165 v5 M80 109 h-5" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="240" y="186" text-anchor="middle" fill="#18364c">4</text><text x="64" y="114" text-anchor="end" fill="#18364c">4</text><circle cx="240" cy="109" r="3" fill="#18364c" stroke="#18364c" stroke-width="2"/><path d="M320 165 v5 M80 81 h-5" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="320" y="186" text-anchor="middle" fill="#18364c">6</text><text x="64" y="86" text-anchor="end" fill="#18364c">6</text><circle cx="320" cy="81" r="3" fill="#18364c" stroke="#18364c" stroke-width="2"/><path d="M400 165 v5 M80 53 h-5" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="400" y="186" text-anchor="middle" fill="#18364c">8</text><text x="64" y="58" text-anchor="end" fill="#18364c">8</text><circle cx="400" cy="53" r="3" fill="#18364c" stroke="#18364c" stroke-width="2"/><path d="M480 165 v5 M80 25 h-5" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="480" y="186" text-anchor="middle" fill="#18364c">10</text><text x="64" y="30" text-anchor="end" fill="#18364c">10</text><circle cx="480" cy="25" r="3" fill="#18364c" stroke="#18364c" stroke-width="2"/></svg>
+<figcaption>Figure 2.3 — V–I characteristic of a 1 kΩ resistor.</figcaption></figure>
+<p><strong>Example A — Calculate current.</strong> A 2.2 kΩ resistor is connected to 24 V.</p>
+<div class="equation">I = (24/2200) A ≈ 0.01091 A = 10.91 mA</div>
+<p><strong>Example B — Calculate resistance.</strong> A resistive test load must draw 50 mA at 12 V.</p>
+<div class="equation">R = 12/0.05 = 240 Ω</div>
+<p>The resistor's power rating must then be checked (Section 2.6); the calculated resistance alone is not sufficient.</p>
+<p><strong>Application:</strong> Checking expected relay-coil DC resistance behaviour, current drawn by a resistive load and excessive wiring resistance. Motors, diodes and transistors are not generally modelled as constant resistors.</p>
+<div class="demo" id="demo-5" data-web-only hidden></div>
+<p class="ref"><strong>References:</strong> R1 §1.13, p. 18; R2 Chapter 12 review, p. 287.</p>
+</section>
+<section id="s-2-6" class="lesson" data-index="5" data-minutes="20"><div class="section-meta">SECTION 2.6 · 20 MIN</div><h2>Electrical energy, power and Watt's Law</h2>
+<p>Electrical power is the rate of energy transfer. For constant DC voltage and current:</p>
+<div class="equation">P = VI</div>
+<p>Using Ohm's Law for a resistor:</p>
+<div class="equation">P = I²R = V²/R</div>
+<p>Electrical energy over a constant-power operating interval:</p>
+<div class="equation">E = Pt = VIt</div>
+<table><thead><tr><th>Unit</th><th>Conversion</th></tr>
+</thead><tbody><tr><td>Watt (W)</td><td>1 J/s</td></tr>
+<tr><td>Kilowatt (kW)</td><td>1000 W</td></tr>
+<tr><td>Watt-hour (Wh)</td><td>3600 J</td></tr>
+<tr><td>Kilowatt-hour (kWh)</td><td>1000 Wh = 3.6 MJ</td></tr>
+</tbody></table>
+<h3>Example A — DC power and energy</h3>
+<p>A 24 V control device draws 0.75 A for 8 hours.</p>
+<div class="equation">P = 24 × 0.75 = 18 W</div>
+<div class="equation">E = 18 × 8 = 144 Wh = 0.144 kWh</div>
+<h3>Example B — Resistor power rating</h3>
+<p>For the 240 Ω load calculated in Section 2.5:</p>
+<div class="equation">P = 12²/240 = 0.6 W</div>
+<p>A 0.25 W resistor is unsuitable. A 1 W nominal resistor is a candidate, subject to its datasheet, ambient temperature, mounting and derating; a higher rating may be appropriate.</p>
+<h3>Example C — Supply loading</h3>
+<p>A 24 V DC supply powers three loads drawing 0.8 A, 0.4 A and 0.3 A simultaneously.</p>
+<div class="equation">I<sub>T</sub> = (0.8 + 0.4 + 0.3) A = 1.5 A, P<sub>T</sub> = 24 × 1.5 = 36 W</div>
+<p>The supply must support normal load, starting/transient demand and specified environmental derating. A 24 V, 2 A supply has 48 W nominal capacity, but suitability depends on those conditions.</p>
+<p>Power absorbed by resistors appears principally as heat. This is why undesired resistance in terminals and wiring matters. Power delivered and power absorbed should balance in an ideal steady-state circuit.</p>
+<p class="ref"><strong>References:</strong> R1 §§3.1–3.2, p. 176, and §3.4, p. 178; R2 §13.1, p. 292, and §13.1.2, p. 293.</p>
+</section>
+<section id="s-2-7" class="lesson" data-index="6" data-minutes="15"><div class="section-meta">SECTION 2.7 · 15 MIN</div><h2>Series circuits</h2>
+<p>In a series connection the same current passes through every component. Voltage drops are proportional to resistance.</p>
+
+<figure id="fig-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.4 — Two series resistors." font-family="Arial, sans-serif" font-size="15"><g class="source"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">12 V</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text></g><path d="M85 55 H189 M261 55 H354 M426 55 H505 V165 H85" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><g class="first"><rect x="189" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="225" y="37" text-anchor="middle" fill="#18364c">R1 = 1 kΩ</text><text x="225" y="90" text-anchor="middle" fill="#18364c">+   V1   −</text></g><g class="second"><rect x="354" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="390" y="37" text-anchor="middle" fill="#18364c">R2 = 2 kΩ</text><text x="390" y="90" text-anchor="middle" fill="#18364c">+   V2   −</text></g><path d="M112 40 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="130" y="29" text-anchor="middle" fill="#18364c">I</text><circle cx="300" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="300" y="187" text-anchor="middle" fill="#18364c">0 V</text></svg>
+<figcaption>Figure 2.4 — Two series resistors.</figcaption></figure>
+<div class="equation">R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + … + R<sub>n</sub></div>
+<div class="equation">I<sub>T</sub> = I<sub>1</sub> = I<sub>2</sub> = … = I<sub>n</sub></div>
+<div class="equation">V<sub>S</sub> = V<sub>1</sub> + V<sub>2</sub> + … + V<sub>n</sub>, V<sub>n</sub> = IR<sub>n</sub></div>
+<h3>Worked example</h3>
+<div class="equation">R<sub>T</sub> = 1000 + 2000 = 3000 Ω</div>
+<div class="equation">I = (12/3000) A = 4 mA</div>
+<div class="equation">V<sub>1</sub> = 0.004 × 1000 = 4 V, V<sub>2</sub> = 0.004 × 2000 = 8 V</div>
+<p>Check: 4 V + 8 V = 12 V. Power: 16 mW + 32 mW = 48 mW, equal to source power.</p>
+<p>If either resistor becomes open, the entire series current stops. The voltage across the open point may still be nonzero.</p>
+<p class="ref"><strong>References:</strong> R1 §1.14, pp. 18–19; R2 Chapter 12 review, p. 287.</p>
+</section>
+<section id="s-2-8" class="lesson" data-index="7" data-minutes="15"><div class="section-meta">SECTION 2.8 · 15 MIN</div><h2>Parallel circuits</h2>
+<p>Parallel branches share the same pair of nodes and therefore the same voltage. Total current is the sum of the branch currents.</p>
+
+<figure id="fig-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.5 — Two parallel resistors." font-family="Arial, sans-serif" font-size="15"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">12 V</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text><path d="M85 55 H415 V82 M415 138 V165 H85 M220 55 V82 M220 138 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220" cy="55" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><circle cx="220" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="220" y="187" text-anchor="middle" fill="#18364c">0 V</text><rect x="211" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="238" y="115" text-anchor="start" fill="#18364c">R1 = 1 kΩ</text><rect x="406" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="433" y="115" text-anchor="start" fill="#18364c">R2 = 2 kΩ</text><path d="M119 35 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="182" y="39" text-anchor="middle" fill="#18364c">IT</text><path d="M194 81 v30 m-5 -9 l5 9 5 -9" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="179" y="92" text-anchor="middle" fill="#18364c">I1</text><path d="M389 81 v30 m-5 -9 l5 9 5 -9" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="374" y="92" text-anchor="middle" fill="#18364c">I2</text></svg>
+<figcaption>Figure 2.5 — Two parallel resistors.</figcaption></figure>
+<div class="equation">V<sub>S</sub> = V<sub>1</sub> = V<sub>2</sub> = … = V<sub>n</sub></div>
+<div class="equation">I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + … + I<sub>n</sub></div>
+<div class="equation">1/R<sub>T</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + … + 1/R<sub>n</sub></div>
+<p>For exactly two resistors:</p>
+<div class="equation">R<sub>T</sub> = R<sub>1</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)</div>
+<h3>Worked example</h3>
+<div class="equation">R<sub>T</sub> = (1000 × 2000)/(1000 + 2000) ≈ 666.67 Ω</div>
+<div class="equation">I<sub>1</sub> = 12 mA, I<sub>2</sub> = 6 mA</div>
+<div class="equation">I<sub>T</sub> = 18 mA</div>
+<p>The equivalent resistance is less than the smallest positive branch resistance. Adding a parallel load increases total current for a fixed ideal supply voltage. An open branch does not interrupt the remaining branches.</p>
+<p><strong>Application:</strong> Sensors, controllers and indicators on a shared 24 V supply (provided their ratings and supply capacity are appropriate).</p>
+<div class="demo" id="demo-8" data-web-only hidden></div>
+<p class="ref"><strong>References:</strong> R1 §1.16, pp. 19–20; R2 Chapter 12 review, pp. 287–288.</p>
+</section>
+<section id="s-2-9" class="lesson" data-index="8" data-minutes="20"><div class="section-meta">SECTION 2.9 · 20 MIN</div><h2>Series-parallel circuits</h2>
+<p>Reduce the network in stages, calculate total current and work backwards to obtain individual voltage drops and currents.</p>
+
+<figure id="fig-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.6 — R1 in series with the parallel combination of R2 and R3." font-family="Arial, sans-serif" font-size="15"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">12 V</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text><path d="M85 55 H139 M211 55 H420 V82 M420 138 V165 H85 M275 55 V82 M275 138 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="139" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="175" y="37" text-anchor="middle" fill="#18364c">R1 = 1 kΩ</text><rect x="266" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="293" y="115" text-anchor="start" fill="#18364c">R2 = 2 kΩ</text><rect x="411" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="438" y="115" text-anchor="start" fill="#18364c">R3 = 2 kΩ</text><circle cx="275" cy="55" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="275" y="38" text-anchor="middle" fill="#18364c">A</text><circle cx="275" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="275" y="187" text-anchor="middle" fill="#18364c">0 V</text></svg>
+<figcaption>Figure 2.6 — R1 in series with the parallel combination of R2 and R3.</figcaption></figure>
+<h3>Worked example</h3>
+<p>1. Reduce the parallel portion:</p>
+<div class="equation">R<sub>23</sub> = (2000 × 2000)/(2000 + 2000) = 1000 Ω</div>
+<p>2. Calculate total resistance and current:</p>
+<div class="equation">R<sub>T</sub> = R<sub>1</sub> + R<sub>23</sub> = 2000 Ω</div>
+<div class="equation">I<sub>T</sub> = (12/2000) A = 6 mA</div>
+<p>3. Calculate the voltage at A:</p>
+<div class="equation">V<sub>R1</sub> = 0.006 × 1000 = 6 V</div>
+<div class="equation">V<sub>A</sub> = 12 − 6 = 6 V</div>
+<p>4. Find branch currents:</p>
+<div class="equation">I<sub>2</sub> = I<sub>3</sub> = (6/2000) A = 3 mA</div>
+<p>5. Check: the branch currents sum to 6 mA; each complete loop has a 12 V supply and 12 V of drops. Power balances at 72 mW (36 + 18 + 18 mW).</p>
+<h3>Analysis method</h3>
+<p>Identify nodes and branches → Reduce series or parallel groups → Calculate equivalent resistance → Calculate source current → Work backwards to branch currents and voltages → Check KCL, KVL and power balance.</p>
+<p class="ref"><strong>References:</strong> R1 §§1.14–1.16 and combined-network examples, pp. 18–22.</p>
+</section>
+<section id="s-2-10" class="lesson" data-index="9" data-minutes="25"><div class="section-meta">SECTION 2.10 · 25 MIN</div><h2>Voltage and current divider circuits</h2>
+<h3>A. Voltage divider</h3>
+<p>A resistive voltage divider produces a fraction of an input voltage. The output is measured across the lower resistor relative to the reference node.</p>
+
+<figure id="fig-7"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 206" role="img" aria-label="Figure 2.7 — Unloaded voltage divider." font-family="Arial, sans-serif" font-size="15"><text x="200" y="18" text-anchor="middle" fill="#18364c">+12 V</text><path d="M200 25 V32 M200 88 V112 M200 168 V180 M200 100 H430" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="191" y="32" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="218" y="65" text-anchor="start" fill="#18364c">R1 = 3 kΩ</text><rect x="191" y="112" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="218" y="145" text-anchor="start" fill="#18364c">R2 = 1 kΩ</text><circle cx="200" cy="100" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="440" y="105" text-anchor="start" fill="#18364c">Vout</text><text x="200" y="198" text-anchor="middle" fill="#18364c">0 V</text></svg>
+<figcaption>Figure 2.7 — Unloaded voltage divider.</figcaption></figure>
+<p>For negligible output load:</p>
+<div class="equation">I = V<sub>in</sub>/(R<sub>1</sub> + R<sub>2</sub>)</div>
+<div class="equation">V<sub>out</sub> = V<sub>in</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)</div>
+<p><strong>Example — 12 V to 3 V signal scaling.</strong></p>
+<div class="equation">V<sub>out</sub> = 12 V × 1000/(3000 + 1000) = 3 V</div>
+<p>The divider current is 3 mA. R1 dissipates 27 mW and R2 dissipates 9 mW.</p>
+<h3>Loaded voltage divider</h3>
+
+<figure id="fig-8"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 206" role="img" aria-label="Figure 2.8 — An attached load is in parallel with R2." font-family="Arial, sans-serif" font-size="15"><text x="200" y="18" text-anchor="middle" fill="#18364c">+12 V</text><path d="M200 25 V32 M200 88 V112 M200 168 V180 M200 100 H430" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="191" y="32" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="218" y="65" text-anchor="start" fill="#18364c">R1 = 3 kΩ</text><rect x="191" y="112" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="218" y="145" text-anchor="start" fill="#18364c">R2 = 1 kΩ</text><circle cx="200" cy="100" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="440" y="105" text-anchor="start" fill="#18364c">Vout</text><text x="200" y="198" text-anchor="middle" fill="#18364c">0 V</text><path d="M375 100 V112 M375 168 V180 H200" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="366" y="112" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="393" y="145" text-anchor="start" fill="#18364c">RL = 1 kΩ</text><circle cx="375" cy="100" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><circle cx="200" cy="180" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/></svg>
+<figcaption>Figure 2.8 — An attached load is in parallel with R2.</figcaption></figure>
+<div class="equation">R<sub>eq</sub> = R<sub>2</sub> ∥ R<sub>L</sub> = R<sub>2</sub> × R<sub>L</sub>/(R<sub>2</sub> + R<sub>L</sub>)</div>
+<div class="equation">V<sub>out</sub> = V<sub>in</sub> × R<sub>eq</sub>/(R<sub>1</sub> + R<sub>eq</sub>)</div>
+<p>Attach a 1 kΩ load to the previous example.</p>
+<div class="equation">R<sub>eq</sub> = 1000 Ω ∥ 1000 Ω = 500 Ω</div>
+<div class="equation">V<sub>out</sub> = 12 V × 500/(3000 + 500) ≈ 1.714 V</div>
+<p>The output has fallen from 3 V to 1.714 V. Divider output resistance (with the ideal input source set to zero) is R1 ∥ R2 = 750 Ω. This explains why a low-impedance load changes the divider voltage.</p>
+<p><strong>Application:</strong> Signal attenuation and voltage sensing. A simple divider is not a regulated power supply. For actual ADC interfacing, verify input range, reference, impedance, source impedance requirements, tolerances, transients and protection.</p>
+<h3>B. Current divider</h3>
+<p>In a parallel network, current preferentially flows through the lower-resistance branch.</p>
+<p>For two branches with total current I<sub>T</sub>:</p>
+<div class="equation">I<sub>1</sub> = I<sub>T</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>), I<sub>2</sub> = I<sub>T</sub> × R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>)</div>
+<p>These follow by combining the parallel equivalent resistance with Ohm's Law. For any number of positive resistive branches:</p>
+<div class="equation">I<sub>k</sub> = I<sub>T</sub> × (1/R<sub>k</sub>)/(Σ<sub>j</sub> 1/R<sub>j</sub>)</div>
+<p><strong>Example:</strong> 30 mA enters a 1 kΩ and 2 kΩ parallel network.</p>
+<div class="equation">I<sub>1</sub> = 30 mA × 2000/3000 = 20 mA</div>
+<div class="equation">I<sub>2</sub> = 30 mA × 1000/3000 = 10 mA</div>
+<p>The common voltage is 20 V. The lower resistance carries twice the current.</p>
+<div class="demo" id="demo-10" data-web-only hidden></div>
+<p class="ref"><strong>References:</strong> R1 §1.15, p. 19; §1.16, pp. 19–20 (parallel relationships used to derive current division). The loaded-divider example is original.</p>
+</section>
+<section id="s-2-11" class="lesson" data-index="10" data-minutes="20"><div class="section-meta">SECTION 2.11 · 20 MIN</div><h2>Kirchhoff's Current Law (KCL)</h2>
+<p>Conservation of charge requires that the total current entering an ordinary DC junction equals the total leaving it.</p>
+<div class="equation">Σ I = 0</div>
+<p>Choose a sign convention: entering currents positive, leaving currents negative.</p>
+
+<figure id="fig-9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.9 — Current balance at a junction." font-family="Arial, sans-serif" font-size="15"><path d="M280 22 V178 M121 100 H440" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="280" cy="100" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><path d="M280 36 v30 m-5 -9 l5 9 5 -9" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 100 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M360 100 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M280 125 v30 m-5 -9 l5 9 5 -9" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="299" y="44" text-anchor="start" fill="#18364c">I1 = 2.4 A</text><text x="160" y="81" text-anchor="middle" fill="#18364c">I2 = 0.6 A</text><text x="404" y="81" text-anchor="middle" fill="#18364c">I3 = 1.8 A</text><text x="310" y="149" text-anchor="middle" fill="#18364c">I4</text></svg>
+<figcaption>Figure 2.9 — Current balance at a junction.</figcaption></figure>
+<h3>Worked example A — Unknown branch current</h3>
+<div class="equation">2.4 + 0.6 − 1.8 − I<sub>4</sub> = 0</div>
+<div class="equation">I<sub>4</sub> = 1.2 A</div>
+<h3>Worked example B — Node voltage using KCL</h3>
+
+<figure id="fig-10"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.10 — Node A connected to two fixed voltage rails and a reference node." font-family="Arial, sans-serif" font-size="15"><path d="M64 55 H124 M196 55 H364 M436 55 H500 M280 55 V82 M280 138 V163" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="54" y="60" text-anchor="end" fill="#18364c">+12 V</text><text x="510" y="60" text-anchor="start" fill="#18364c">0 V</text><rect x="124" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="160" y="37" text-anchor="middle" fill="#18364c">R1 = 2 kΩ</text><rect x="364" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="400" y="37" text-anchor="middle" fill="#18364c">R3 = 1 kΩ</text><rect x="271" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="298" y="115" text-anchor="start" fill="#18364c">R2 = 2 kΩ</text><circle cx="280" cy="55" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="280" y="37" text-anchor="middle" fill="#18364c">A</text><text x="280" y="185" text-anchor="middle" fill="#18364c">+6 V</text></svg>
+<figcaption>Figure 2.10 — Node A connected to two fixed voltage rails and a reference node.</figcaption></figure>
+<p>Take currents leaving A as positive.</p>
+<div class="equation">(V<sub>A</sub> − 12)/2000 + (V<sub>A</sub> − 6)/2000 + V<sub>A</sub>/1000 = 0</div>
+<p>Multiply by 2000:</p>
+<div class="equation">V<sub>A</sub> − 12 + V<sub>A</sub> − 6 + 2V<sub>A</sub> = 0</div>
+<div class="equation">4V<sub>A</sub> = 18, V<sub>A</sub> = 4.5 V</div>
+<p>Currents from the 12 V and 6 V rails into A are 3.75 mA and 0.75 mA respectively. Current from A to the reference node is 4.5 mA. Both sides balance. A negative result under the assumed direction means actual conventional current flows in the opposite direction.</p>
+<p><strong>Application:</strong> Determine missing branch current, check shared supply loading and locate deviations in a known resistive network.</p>
+<p class="ref"><strong>References:</strong> R1 §2.2, p. 53; §2.4, p. 55.</p>
+</section>
+<section id="s-2-12" class="lesson" data-index="11" data-minutes="25"><div class="section-meta">SECTION 2.12 · 25 MIN</div><h2>Kirchhoff's Voltage Law (KVL)</h2>
+<p>For the lumped steady-state DC circuits considered here, the signed sum of voltage changes around a closed loop is zero.</p>
+<div class="equation">Σ V = 0</div>
+<p>For a source feeding resistive loads:</p>
+<div class="equation">+ V<sub>S</sub> − IR<sub>1</sub> − IR<sub>2</sub> − … − IR<sub>n</sub> = 0</div>
+<table><thead><tr><th>Traversal</th><th>Contribution</th></tr>
+</thead><tbody><tr><td>Source from − to +</td><td>+V<sub>S</sub></td></tr>
+<tr><td>Source from + to −</td><td>−V<sub>S</sub></td></tr>
+<tr><td>Resistor in direction of conventional current</td><td>−IR</td></tr>
+<tr><td>Resistor opposite conventional current</td><td>+IR</td></tr>
+</tbody></table>
+<h3>Worked example A — Single loop</h3>
+
+<figure id="fig-11"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.11 — Traverse clockwise through the supply and resistors." font-family="Arial, sans-serif" font-size="15"><g class="source"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">18 V</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text></g><path d="M85 55 H189 M261 55 H354 M426 55 H505 V165 H85" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><g class="first"><rect x="189" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="225" y="37" text-anchor="middle" fill="#18364c">R1 = 2 kΩ</text><text x="225" y="90" text-anchor="middle" fill="#18364c">+   V1   −</text></g><g class="second"><rect x="354" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="390" y="37" text-anchor="middle" fill="#18364c">R2 = 4 kΩ</text><text x="390" y="90" text-anchor="middle" fill="#18364c">+   V2   −</text></g><path d="M112 40 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="130" y="29" text-anchor="middle" fill="#18364c">I</text><circle cx="300" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="300" y="187" text-anchor="middle" fill="#18364c">0 V</text></svg>
+<figcaption>Figure 2.11 — Traverse clockwise through the supply and resistors.</figcaption></figure>
+<div class="equation">18 − 2000I − 4000I = 0</div>
+<div class="equation">I = 3 mA, V<sub>1</sub> = 6 V, V<sub>2</sub> = 12 V</div>
+<p>Check: 18 − 6 − 12 = 0.</p>
+<h3>Worked example B — Two-loop network</h3>
+<p>I1 clockwise        I2 clockwise</p>
+<p>```</p>
+
+<figure id="fig-12"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.12 — Shared resistor R3 carries the algebraic difference of the clockwise mesh currents." font-family="Arial, sans-serif" font-size="15"><path d="M85 55 V103 M64 103 h42 M74 117 h22 M85 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="51" y="115" text-anchor="end" fill="#18364c">12 V</text><text x="117" y="102" text-anchor="middle" fill="#18364c">+</text><text x="117" y="126" text-anchor="middle" fill="#18364c">−</text><path d="M500 55 V103 M479 103 h42 M489 117 h22 M500 117 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="468" y="115" text-anchor="end" fill="#18364c">6 V</text><text x="532" y="102" text-anchor="middle" fill="#18364c">+</text><text x="532" y="126" text-anchor="middle" fill="#18364c">−</text><path d="M85 55 H146 M218 55 H354 M426 55 H500 M500 165 H85 M280 55 V82 M280 138 V165" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="146" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="182" y="37" text-anchor="middle" fill="#18364c">R1 = 1 kΩ</text><rect x="354" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="390" y="37" text-anchor="middle" fill="#18364c">R2 = 1 kΩ</text><rect x="271" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="298" y="115" text-anchor="start" fill="#18364c">R3 = 2 kΩ</text><circle cx="280" cy="55" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><circle cx="280" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="280" y="187" text-anchor="middle" fill="#18364c">0 V</text><path d="M150 96 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="171" y="123" text-anchor="middle" fill="#18364c">I1</text><path d="M385 96 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="406" y="123" text-anchor="middle" fill="#18364c">I2</text><path d="M253 100 v30 m-5 -9 l5 9 5 -9" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="215" y="148" text-anchor="middle" fill="#18364c">I1 − I2</text></svg>
+<figcaption>Figure 2.12 — Shared resistor R3 carries the algebraic difference of the clockwise mesh currents.</figcaption></figure>
+<p>Left loop:</p>
+<div class="equation">12 − 1000I<sub>1</sub> − 2000(I<sub>1</sub> − I<sub>2</sub>) = 0</div>
+<p>Right loop (traverse R2 left to right and 6 V source from + to −):</p>
+<div class="equation">− 6 − 1000I<sub>2</sub> − 2000(I<sub>2</sub> − I<sub>1</sub>) = 0</div>
+<p>Using mesh currents in mA and resistances in kΩ:</p>
+<div class="equation">3I<sub>1</sub> − 2I<sub>2</sub> = 12</div>
+<div class="equation">− 2I<sub>1</sub> + 3I<sub>2</sub> = − 6</div>
+<p>Solving the simultaneous equations:</p>
+<div class="equation">I<sub>1</sub> = 4.8 mA, I<sub>2</sub> = 1.2 mA</div>
+<div class="equation">I<sub>R3</sub> = I<sub>1</sub> − I<sub>2</sub> = 3.6 mA</div>
+<p>The common node voltage is 7.2 V. Check both loops: 12 − 4.8 − 7.2 = 0 and 7.2 − 1.2 − 6 = 0.</p>
+<p>This example is for circuit analysis or an ideal mathematical demonstration only. It is not an instruction to connect two bench supplies; a real source may not accept reverse current.</p>
+<div class="demo" id="demo-12" data-web-only hidden></div>
+<p class="ref"><strong>References:</strong> R1 §2.2, pp. 53–54; §2.3, p. 54; §2.4, p. 55.</p>
+</section>
+<section id="s-2-13" class="lesson" data-index="12" data-minutes="15"><div class="section-meta">SECTION 2.13 · 15 MIN</div><h2>Open circuits, short circuits and overloads</h2>
+<table><thead><tr><th>Condition</th><th>Electrical behaviour</th><th>Typical symptom</th></tr>
+</thead><tbody><tr><td>Normal</td><td>Intended current and voltage</td><td>Correct operation</td></tr>
+<tr><td>Open circuit</td><td>Interrupted path; no steady-state current through that path</td><td>Inoperative load; voltage can remain across the break</td></tr>
+<tr><td>Short circuit</td><td>Unintended very low-resistance path</td><td>Excessive current, current limiting or protective-device operation</td></tr>
+<tr><td>Overload</td><td>Load demand exceeds rated current or thermal capacity without necessarily forming a short</td><td>Heating, voltage sag or shutdown</td></tr>
+</tbody></table>
+
+<figure id="fig-13"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-label="Figure 2.13 — Circuit fault models. The + and − signs are source terminals; the short is a conceptual schematic, not a laboratory connection." font-family="Arial, sans-serif" font-size="15"><g class="state0" transform="translate(0,0)"><text x="94" y="27" text-anchor="middle" fill="#18364c">Normal</text><text x="12" y="86" text-anchor="middle" fill="#18364c">+</text><text x="175" y="86" text-anchor="middle" fill="#18364c">−</text><rect x="83" y="71" width="45" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="106" y="62" text-anchor="middle" fill="#18364c">R</text><path d="M128 80 H161" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 80 H83" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g><g class="state1" transform="translate(186,0)"><text x="94" y="27" text-anchor="middle" fill="#18364c">Open</text><text x="12" y="86" text-anchor="middle" fill="#18364c">+</text><text x="175" y="86" text-anchor="middle" fill="#18364c">−</text><rect x="83" y="71" width="45" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="106" y="62" text-anchor="middle" fill="#18364c">R</text><path d="M128 80 H161" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 80 H43 L66 63 M69 80 H83" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="43" cy="80" r="3" fill="white" stroke="#18364c" stroke-width="2"/><circle cx="69" cy="80" r="3" fill="white" stroke="#18364c" stroke-width="2"/></g><g class="state2" transform="translate(372,0)"><text x="94" y="27" text-anchor="middle" fill="#18364c">Shorted load</text><text x="12" y="86" text-anchor="middle" fill="#18364c">+</text><text x="175" y="86" text-anchor="middle" fill="#18364c">−</text><rect x="83" y="71" width="45" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="106" y="62" text-anchor="middle" fill="#18364c">R</text><path d="M128 80 H161" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 80 H83" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 80 V130 H145 V80" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="55" cy="80" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><circle cx="145" cy="80" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/></g></svg>
+<figcaption>Figure 2.13 — Circuit fault models. The + and − signs are source terminals; the short is a conceptual schematic, not a laboratory connection.</figcaption></figure>
+<h3>Worked example — Comparing circuit states</h3>
+<p>A hypothetical 12 V source is represented by an ideal 12 V source in series with 0.5 Ω internal resistance. A 12 Ω load draws:</p>
+<div class="equation">I<sub>normal</sub> = 12/(0.5 + 12) = 0.96 A</div>
+<p>With the load path open, current becomes 0 A. With an ideal short replacing the load, the same simplified source model predicts:</p>
+<div class="equation">I<sub>short</sub> = 12/0.5 = 24 A</div>
+<p>This is only a theoretical fault-current estimate, not a test. Real supplies can limit or disconnect current, fuse operation depends on time-current characteristics, and batteries can be especially hazardous if shorted.</p>
+<p>For an illustrative overload, a 24 V supply rated at 1 A is asked to serve a load requiring 1.5 A at nominal voltage. The requested load exceeds the 24 W nominal rating; actual voltage and current depend on the supply response.</p>
+<p><strong>Troubleshooting approach:</strong></p>
+<p>1. Identify the expected supply voltage and load current from ratings or a known-good circuit.</p>
+<p>2. On the approved training circuit, compare supply and load-terminal voltages.</p>
+<p>3. De-energize before continuity or resistance checks.</p>
+<p>4. Identify whether the problem is an interrupted path, excessive current demand or unwanted series/shunt resistance.</p>
+<p>Do not intentionally short a supply or defeat protection. Circuit protection devices are addressed in Chapter 4; detailed fault diagnosis is in Chapter 12.</p>
+<p class="ref"><strong>References:</strong> R2 Chapter 12 review, p. 287; Chapter 13 contents lists §§13.3.1, 13.3.3 and 13.3.5. Those full subsections are not included in the cited extract. R1 §§1.13–1.16 support the underlying resistive calculations.</p><div class="demo" id="demo-13" data-web-only hidden></div>
+</section>
+<section id="s-2-14" class="lesson" data-index="13" data-minutes="15"><div class="section-meta">SECTION 2.14 · 15 MIN</div><h2>Unintentional voltage drops</h2>
+<p>A real cable, connector or contact has resistance. When current passes through it, an unwanted voltage drop occurs, reducing the voltage available to the load.</p>
+<div class="equation">V<sub>drop</sub> = IR<sub>path</sub>, P<sub>loss</sub> = I²R<sub>path</sub></div>
+<p>For a two-wire DC circuit, include both supply and return conductors. Assuming equal lengths, cross sections and uniform conductor resistivity:</p>
+<div class="equation">R<sub>cable</sub> = 2ρ L/A</div>
+<p>L is the one-way length, A is the conductor cross-sectional area and ρ is resistivity, with consistent units. Detailed material calculations belong to Chapter 4. Add contact and other series resistances as applicable.</p>
+
+<figure id="fig-14"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Figure 2.14 — Voltage drop along the supply and return paths." font-family="Arial, sans-serif" font-size="15"><path d="M110 55 H214 M286 55 H400 V82 M400 138 V165 H286 M214 165 H110" fill="none" stroke="#18364c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="214" y="46" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="250" y="37" text-anchor="middle" fill="#18364c">Rforward</text><rect x="214" y="156" width="72" height="18" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="250" y="147" text-anchor="middle" fill="#18364c">Rreturn</text><rect x="391" y="82" width="18" height="56" fill="#e5f1fa" stroke="#18364c" stroke-width="2"/><text x="418" y="115" text-anchor="start" fill="#18364c">Load</text><circle cx="400" cy="55" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><circle cx="400" cy="165" r="4" fill="#18364c" stroke="#18364c" stroke-width="2"/><text x="102" y="60" text-anchor="end" fill="#18364c">+24 V</text><text x="102" y="170" text-anchor="end" fill="#18364c">0 V</text><text x="420" y="60" text-anchor="start" fill="#18364c">Load +</text><text x="420" y="170" text-anchor="start" fill="#18364c">Load −</text><path d="M126 38 h42 m-9 -5 l9 5 -9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 145 h-42 m9 -5 l-9 5 9 5" fill="none" stroke="#166398" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<figcaption>Figure 2.14 — Voltage drop along the supply and return paths.</figcaption></figure>
+<h3>Worked example A — Remote 24 V device</h3>
+<p>A hypothetical cable has 0.15 Ω on each conductor. The device draws a measured 2 A.</p>
+<div class="equation">R<sub>path</sub> = 0.15 + 0.15 = 0.30 Ω</div>
+<div class="equation">V<sub>drop</sub> = 2 × 0.30 = 0.60 V</div>
+<div class="equation">V<sub>load</sub> = 24 − 0.60 = 23.40 V</div>
+<div class="equation">P<sub>loss</sub> = 2² × 0.30 = 1.20 W</div>
+<div class="equation">Percentage drop = 0.60/24 × 100% = 2.5%</div>
+<p>Whether the drop is acceptable depends on load operating-voltage requirements, transient current and the applicable installation design requirements. No universal percentage is specified here.</p>
+<h3>Worked example B — High-resistance connector</h3>
+<p>A connector shows 0.4 V drop at a measured 2 A.</p>
+<div class="equation">R<sub>contact</sub> = 0.4/2 = 0.20 Ω</div>
+<div class="equation">P<sub>loss</sub> = 0.4 × 2 = 0.8 W</div>
+<p>Even modest power dissipated in a small contact area can cause localized heating. A poor terminal connection may work without load but exhibit voltage drop when the device draws current.</p>
+<p>Measure voltage at both ends under representative, permitted load conditions on the approved trainer, and compare the forward and return path drops separately.</p>
+<div class="demo" id="demo-14" data-web-only hidden></div>
+<p class="ref"><strong>References:</strong> R1 §1.6, p. 5; R2 §13.1.2, p. 293 (resistive losses and unwanted resistance); §13.3.4 is listed in the contents but its full text is outside the cited extract.</p>
+</section>
+<section id="lab" class="lesson" data-index="14" data-minutes="30"><div class="section-meta">CHAPTER RESOURCES · 30 MIN</div><h2>Supervised laboratory exercises</h2>
+<p><strong>Work under instructor supervision.</strong> Use an isolated, instructor-approved low-voltage 5 V DC bench training supply with a current limit of 30 mA, a breadboard, two 1 kΩ resistors and one 2 kΩ resistor, all rated at least 0.25 W, and a suitable fused multimeter. These exercises use only resistive loads; no mains, batteries capable of high fault current, motors, intentional shorts or high-voltage equipment.</p>
+<p>Before each circuit change, switch off the supply. For current measurements use the correct fused input and range, insert the meter in series with power off, and never connect it across the supply while current mode is selected. After measuring current, switch off before returning the lead to the voltage/resistance input. Resistance/continuity tests require de-energized circuits. Use the actual instrument's manual. See R3.</p>
+<p>Have the instructor demonstrate the meter and check each setup before switching on.</p><table><thead><tr><th>Activity</th><th>Connection</th><th>Expected values</th><th>Time</th></tr>
+</thead><tbody><tr><td>Ohm's Law</td><td>1 kΩ across 5 V</td><td>I = 5 mA, P = 25 mW</td><td>5 min</td></tr>
+<tr><td>Series</td><td>1 kΩ + 2 kΩ</td><td>I = 1.667 mA; V1 = 1.667 V; V2 = 3.333 V</td><td>7 min</td></tr>
+<tr><td>Parallel</td><td>1 kΩ ∥ 2 kΩ</td><td>I1 = 5 mA; I2 = 2.5 mA; IT = 7.5 mA</td><td>7 min</td></tr>
+<tr><td>Divider</td><td>Upper 2 kΩ, lower 1 kΩ. Power off before adding 1 kΩ across the lower resistor.</td><td>1.667 V unloaded; 1.000 V loaded</td><td>7 min</td></tr>
+<tr><td>Discussion</td><td>Compare results and identify causes of deviation</td><td>Tolerance, supply variation, meter effects and connections</td><td>4 min</td></tr>
+</tbody></table>
+<p>Record actual source voltage, nominal resistor values, calculated and measured results, and percentage difference where the expected value is nonzero.</p>
+<div class="equation">Percentage difference = (|x<sub>measured</sub> − x<sub>expected</sub>|)/|x<sub>expected</sub>| × 100%</div>
+<p>Switch off after each exercise. Compare deviations with the marked resistor tolerances and meter specifications. For a zero expectation, report absolute error in the measured unit.</p>
+<h3>Lab record</h3><p>Record the actual supply and resistor values, then compare each reading with its prediction.</p><table><thead><tr><th>Activity</th><th>Source / R</th><th>Calculated</th><th>Measured</th><th>Error</th></tr>
+</thead><tbody><tr><td>Ohm’s Law I</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Ohm’s Law P</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Series I</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Series V1</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Series V2</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Parallel I1</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Parallel I2</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Total I</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>No load</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>Loaded</td><td>________</td><td>________</td><td>________</td><td>________</td></tr>
+</tbody></table>
+</section>
+<section id="assessment" class="lesson" data-index="15" data-minutes="35"><div class="section-meta">CHAPTER RESOURCES · 35 MIN</div><h2>Assessment and discussion</h2>
+<p>Allow 25 minutes for questions and 10 for review. Each question is worth two marks, for a total of 20. Show calculations and units. Award one mark for the method or principle and one for the complete result.</p><p data-web-only>Enter an answer before revealing the key for self-review. Entries stay on this page.</p><p class="question">1. Explain conventional current and electron drift in a metallic external DC circuit.</p><div data-web-only class="response"><label>Your answer to question 1<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-1" aria-expanded="false">Reveal answer</button><p hidden id="answer-1">Conventional current is from positive to negative through the passive external circuit; electrons drift in the opposite direction in metallic conductors.</p></div>
+<p class="question">2. A potential difference of 12 V is applied across 1.5 kΩ. Find the current.</p><div data-web-only class="response"><label>Your answer to question 2<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-2" aria-expanded="false">Reveal answer</button><p hidden id="answer-2">8 mA</p></div>
+<p class="question">3. A 24 V DC device draws 0.5 A for three hours. Calculate power and energy in Wh.</p><div data-web-only class="response"><label>Your answer to question 3<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-3" aria-expanded="false">Reveal answer</button><p hidden id="answer-3">12 W; 36 Wh</p></div>
+<p class="question">4. Two series resistors, 100 Ω and 200 Ω, are connected across 9 V. Calculate total resistance and both voltage drops.</p><div data-web-only class="response"><label>Your answer to question 4<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-4" aria-expanded="false">Reveal answer</button><p hidden id="answer-4">300 Ω; I = 30 mA; 3 V and 6 V</p></div>
+<p class="question">5. 300 Ω and 600 Ω resistors are connected in parallel across 12 V. Find equivalent resistance and total current.</p><div data-web-only class="response"><label>Your answer to question 5<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-5" aria-expanded="false">Reveal answer</button><p hidden id="answer-5">200 Ω; 60 mA</p></div>
+<p class="question">6. A 1 kΩ resistor is connected in series with two parallel 2 kΩ resistors. Find total resistance and current at 10 V.</p><div data-web-only class="response"><label>Your answer to question 6<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-6" aria-expanded="false">Reveal answer</button><p hidden id="answer-6">2 kΩ; 5 mA</p></div>
+<p class="question">7. A divider has a 12 V input, upper 2 kΩ and lower 1 kΩ resistors. Find output with no load; recalculate with a 1 kΩ load.</p><div data-web-only class="response"><label>Your answer to question 7<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-7" aria-expanded="false">Reveal answer</button><p hidden id="answer-7">4 V unloaded; lower effective resistance 500 Ω, so 2.4 V loaded</p></div>
+<p class="question">8. A node receives 3.5 A and 1.0 A. One branch carries 2.8 A out. Find the remaining outgoing branch current.</p><div data-web-only class="response"><label>Your answer to question 8<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-8" aria-expanded="false">Reveal answer</button><p hidden id="answer-8">1.7 A leaving</p></div>
+<p class="question">9. A 15 V loop contains 1 kΩ and 2 kΩ resistors in series. Use KVL to calculate current and both drops.</p><div data-web-only class="response"><label>Your answer to question 9<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-9" aria-expanded="false">Reveal answer</button><p hidden id="answer-9">5 mA; 5 V and 10 V</p></div>
+<p class="question">10. A remote 24 V device draws 2 A through 0.4 Ω combined path resistance. Find the load voltage and power dissipated in the path. Explain why a measured voltage at the source alone is insufficient.</p><div data-web-only class="response"><label>Your answer to question 10<textarea rows="2"></textarea></label><button type="button" disabled aria-controls="answer-10" aria-expanded="false">Reveal answer</button><p hidden id="answer-10">23.2 V; 1.6 W; path resistance reduces voltage under load.</p></div>
+<h3>Discussion</h3><p>Compare signs in KCL/KVL, explain why added parallel loads increase source demand, explain why dividers are not regulators, and compare a fault at the load with a fault in its supply wiring.</p><button data-web-only id="clear" type="button">Reset answers</button>
+</section>
+<section id="summary" class="lesson" data-index="16" data-minutes="0"><div class="section-meta">CHAPTER RESOURCES</div><h2>Summary and equation sheet</h2>
+<p>Choose a reference and current directions. Reduce series and parallel groups, then check node currents, loop voltages and power balance. Account for divider loading and the complete return path before interpreting a measurement.</p><table><thead><tr><th>Concept</th><th>Equation</th></tr>
+</thead><tbody><tr><td>Charge</td><td>Q = It</td></tr>
+<tr><td>Voltage</td><td>V = E/Q</td></tr>
+<tr><td>Ohm's Law</td><td>V = IR</td></tr>
+<tr><td>DC power</td><td>P = VI</td></tr>
+<tr><td>Resistive power</td><td>P = I²R = V²/R</td></tr>
+<tr><td>Energy at constant power</td><td>E = Pt</td></tr>
+<tr><td>Series resistance</td><td>R<sub>T</sub> = Σ R<sub>i</sub></td></tr>
+<tr><td>Parallel resistance</td><td>R<sub>T</sub> = (Σ 1/R<sub>i</sub>)⁻¹</td></tr>
+<tr><td>Unloaded voltage divider</td><td>V<sub>out</sub> = V<sub>in</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)</td></tr>
+<tr><td>Two-branch current divider</td><td>I<sub>1</sub> = I<sub>T</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)</td></tr>
+<tr><td>Kirchhoff's Current Law</td><td>Σ I = 0</td></tr>
+<tr><td>Kirchhoff's Voltage Law</td><td>Σ V = 0</td></tr>
+<tr><td>Path voltage drop</td><td>V<sub>drop</sub> = IR<sub>path</sub></td></tr>
+<tr><td>Path power loss</td><td>P<sub>loss</sub> = I²R<sub>path</sub></td></tr>
+</tbody></table>
+</section>
+<section id="references" class="lesson" data-index="17" data-minutes="0"><div class="section-meta">CHAPTER RESOURCES</div><h2>Textbook references</h2>
+<p>Page numbers refer to the printed editions. The diagrams and worked examples are original.</p><h3>R1</h3><p>B. L. Theraja and A. K. Theraja, <i>A Textbook of Electrical Technology, Volume I: Basic Electrical Engineering</i>, first multicolour edition, S. Chand, 2005. ISBN 81-219-2440-5.</p><table><thead><tr><th>Topic</th><th>Verified section</th><th>Printed pages</th></tr>
+</thead><tbody><tr><td>Electron drift and potential</td><td>§§1.1–1.3</td><td>2–3</td></tr>
+<tr><td>Resistance and resistivity</td><td>§§1.4–1.7</td><td>4–5</td></tr>
+<tr><td>Ohm's Law</td><td>§1.13</td><td>18</td></tr>
+<tr><td>Series resistors</td><td>§1.14</td><td>18–19</td></tr>
+<tr><td>Voltage divider</td><td>§1.15</td><td>19</td></tr>
+<tr><td>Parallel and combined circuits</td><td>§1.16 and associated examples</td><td>19–22</td></tr>
+<tr><td>Circuit terminology</td><td>§2.1</td><td>52</td></tr>
+<tr><td>KCL and KVL</td><td>§2.2</td><td>53–54</td></tr>
+<tr><td>Voltage signs and current direction</td><td>§§2.3–2.4</td><td>54–55</td></tr>
+<tr><td>Heating and SI units</td><td>§§3.1–3.2 and §3.4</td><td>176, 178</td></tr>
+</tbody></table><h3>R2</h3><p><i>Modern Refrigeration and Air Conditioning</i>, 20th edition, Goodheart-Willcox, 2017.</p><table><thead><tr><th>Topic</th><th>Verified source</th><th>Printed pages</th></tr>
+</thead><tbody><tr><td>Charge, DC terminology, circuit types, Ohm's Law</td><td>Chapter 12 review</td><td>287–288</td></tr>
+<tr><td>Electrical power and Watt's Law</td><td>§13.1</td><td>292</td></tr>
+<tr><td>Resistive power loss and unwanted resistance</td><td>§13.1.2</td><td>293</td></tr>
+<tr><td>Fault diagnosis and unintentional voltage drop</td><td>Chapter 13 contents: §§13.3.1, 13.3.3–13.3.5</td><td>Contents only; full sections not available</td></tr>
+</tbody></table><h3>R3 · Meter safety</h3><p>Fluke, <a href="https://media.fluke.com/d6882a66-83b2-4309-9ea7-b10800c2b791_original%20file.pdf#page=19">87V MAX Digital Multimeter Users Manual</a>. Continuity Tests (printed p. 13), Resistance Measurements (p. 15) and AC or DC Current Measurements (p. 21). The manual for the actual trainer meter takes precedence.</p>
+</section>
+<footer>Practical Electronics · Chapter 02 · <a href="../../index.html">Return to Chapter 1</a></footer></main></div><div class="present-bar" hidden><button id="prev" type="button">← Previous</button><span id="page-count" aria-live="polite"></span><button id="next" type="button">Next →</button></div>
+<script>const $=id=>document.getElementById(id);const on=(id,event,fn)=>$(id).addEventListener(event,fn);const put=(id,v)=>$(id).textContent=v;
+const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('[data-nav]')];let present=false,current=0;function show(i){current=Math.max(0,Math.min(lessons.length-1,i));lessons.forEach((s,j)=>s.hidden=present&&j!==current);links.forEach((a,j)=>{a.classList.toggle('active',j===current);if(j===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});put('page-count',`${current+1} / ${lessons.length}`);$('prev').disabled=current===0;$('next').disabled=current===lessons.length-1;if(present){
+
+  const heading = lessons[current].querySelector('h2');
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});history.replaceState(null,'','#'+lessons[current].id);}}function setMode(v){present=v;document.body.classList.toggle('presenting',v);$('mode').setAttribute('aria-pressed',String(v));put('mode',v?'Exit presentation':'Present');document.querySelector('.present-bar').hidden=!v;show(current);if(!v){$('mode').focus({preventScroll:true});lessons[current].scrollIntoView({block:'start'});}}on('mode','click',()=>{if(!present){const i=lessons.findIndex(s=>s.getBoundingClientRect().bottom>100);if(i>=0)current=i;}setMode(!present);});on('prev','click',()=>show(current-1));on('next','click',()=>show(current+1));links.forEach((a,i)=>a.addEventListener('click',e=>{if(present)e.preventDefault();show(i);}));document.addEventListener('keydown', e => {
+  if (!present || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    setMode(false);
+    return;
+  }
+  if (e.target.closest('input,select,button,textarea,a,table,figure,.plot,[contenteditable]')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    show(current + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+const hashIndex=lessons.findIndex(s=>'#'+s.id===location.hash);show(hashIndex>=0?hashIndex:0);
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(present)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible.length)show(Number(visible[0].target.dataset.index));},{rootMargin:'-85px 0px -65% 0px'});lessons.forEach(s=>observer.observe(s));}
+
+const scrollAreas = document.querySelectorAll('.lesson > table, .lesson > figure');
+function updateScrollAreas() {
+  for (const area of scrollAreas) {
+    const overflow = area.clientWidth && area.scrollWidth > area.clientWidth + 1;
+    const hint = area.previousElementSibling;
+    if (hint?.classList.contains('scroll-hint')) hint.hidden = !overflow;
+    if (overflow) {
+      area.tabIndex = 0;
+      area.setAttribute('aria-label', area.closest('.lesson').querySelector('h2').textContent + ' — scroll horizontally');
+    } else {
+      area.removeAttribute('tabindex');
+      area.removeAttribute('aria-label');
+    }
+  }
+}
+const sizes = new ResizeObserver(updateScrollAreas);
+scrollAreas.forEach(area => {
+  const hint = document.createElement('span');
+  hint.hidden = true;
+  hint.className = 'small scroll-hint';
+  hint.textContent = 'Scroll horizontally to see the full ' + (area.matches('table') ? 'table' : 'diagram') + ' →';
+  area.before(hint);
+  sizes.observe(area);
+});
+updateScrollAreas();
+</script><script src="dc.js"></script></body></html>
