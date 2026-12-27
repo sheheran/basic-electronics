@@ -1,1 +1,67 @@
-# basic-electronics
+# Practical Electronics
+
+A lightweight, website-first teaching resource for technicians and installers. Chapter 1 covers the approved 11 sections of Basic Mathematics and Digital Logic (240 teaching minutes). The 50-hour course will grow chapter by chapter.
+
+## Start locally
+
+Open `index.html` in a browser, or serve the folder using Python:
+
+```bash
+python3 -m http.server 8000
+```
+
+Visit `http://localhost:8000`. No Node.js, npm, CDN, API, account or build step is needed. The lesson, diagrams and simulations work offline. The PDF is included in `handouts/`.
+
+## Teaching modes
+
+- Study mode: scroll or select a section in the chapter navigation.
+- Present mode: one lesson section at a time, with Previous/Next controls. Arrow keys work when focus is not on a control. Focus moves to the lesson heading. Escape returns to study mode and focuses Present. Sections may scroll vertically. Focus a wide table or diagram to scroll it with the arrow keys.
+- Reduced motion: the fan still reports its state and a time slider replaces automatic marker movement. Changing the system preference stops playback.
+- Measurement: use a decimal point. The divider expects 0–5 V relative to 0 V. Negative readings prompt a polarity check. The general prefix converter accepts signed quantities.
+- Dark demonstration panels: prefix conversion, Ohm's Law, sine waveform, binary bits, seven logic gates, cooling fan command and measurement error.
+- Assessment: ten questions with instant feedback. Results are local to the page and are not collected.
+
+## Publish with GitHub Pages
+
+1. Create a repository, for example `practical-electronics`.
+2. Upload the contents of this folder (not an extra enclosing folder) to the repository root.
+3. In Settings → Pages, choose Deploy from a branch, select `main` and `/ (root)`, and save.
+4. Open the published URL shown by GitHub.
+
+The `.nojekyll` file is included. All resource paths are relative so a project site can run below a repository-name URL. Do not upload copyrighted textbook PDFs or scans. The included teaching diagrams are original illustrations.
+
+## Work with Codex
+
+Open this repository in Codex. `AGENTS.md` describes the agreed curriculum, constraints and verification requirements. `index.html` is the source of truth for Chapter 1. The PDF is a static companion, not a separate interactive application.
+
+## Build the handout
+
+Only maintainers need Python and the fonts. From the project root on Ubuntu, install the prerequisites once, then create a virtual environment. Poppler provides the optional verification tools.
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv fonts-dejavu-core fonts-dejavu-extra poppler-utils
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r scripts/requirements.txt
+python scripts/build_handout.py
+```
+
+The generator expects `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf` and `DejaVuSans-Oblique.ttf` together in `/usr/share/fonts/truetype/dejavu`. On other systems install the DejaVu Sans family and run `export DEJAVU_FONT_DIR="/path/to/directory/with/all/three/fonts"` before building. The generator lists missing files. Keep the fonts outside this repository.
+
+For later builds reactivate the environment and run `python scripts/build_handout.py`. This overwrites `handouts/chapter-01.pdf`. Check page count with `pdfinfo handouts/chapter-01.pdf` and inspect every page, especially symbols, line breaks, equations and table edges.
+
+## Optional regression tests
+
+Use the activated environment. Playwright is a development tool only. The script looks for Chromium or Google Chrome on PATH. If neither is available, run `python -m playwright install chromium` once after installing Playwright.
+
+```bash
+python -m pip install playwright
+python scripts/check_chapter.py
+```
+
+The checks use a temporary loopback server to exercise a repository subpath, then open the lesson as a local file with Chromium offline. They exercise the demos, quiz, four viewport sizes, focus, motion preferences and error messages. PDF text checks run when `pdftotext` is installed. Do a separate visual review before approval.
+
+## Scope
+
+Simplified educational models only. No SPICE solver, backend, user accounts, analytics or live mains exercises. Printed textbook references are provided in the lesson; BIPM and Floyd page numbers remain unverified. Figure 1.10 cites the verified TI device thresholds. This is not an accredited electrical qualification.
