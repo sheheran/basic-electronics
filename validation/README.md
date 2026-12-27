@@ -1,6 +1,6 @@
 # Validation reports
 
-Keep the [Chapter 1 report](../CHAPTER-01-VALIDATION.md) at its existing path. The [Chapter 2 report](../CHAPTER-02-VALIDATION.md) also lives at the root as requested. For subsequent chapters use `validation/chapter-NN.md`. Record the tested revision or date, schedule, source checks, calculations, diagrams, practical safety conditions, accessibility, offline and subpath results, handout comparison, unresolved issues and approval recommendation. Distinguish automated checks, manual inspection and physical trials.
+Keep the [Chapter 1 report](../CHAPTER-01-VALIDATION.md) at its existing path. The [Chapter 2 report](../CHAPTER-02-VALIDATION.md) and [Chapter 3 report](../CHAPTER-03-VALIDATION.md) also live at the root as requested. For subsequent chapters use `validation/chapter-NN.md`. Record the tested revision or date, schedule, source checks, calculations, diagrams, practical safety conditions, accessibility, offline and subpath results, handout comparison, unresolved issues and approval recommendation. Distinguish automated checks, manual inspection and physical trials.
 
 ## Preparation check — 27 December 2026
 

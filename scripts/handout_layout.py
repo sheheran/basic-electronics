@@ -48,6 +48,9 @@ def table(head,rows,markup=False):
  if n==4: widths=[W*.28,W*.18,W*.30,W*.24]
  if head[:2]==['Quantity','Definition']: widths=[W*f for f in (.18,.48,.13,.21)]
  if head[0]=='Activity' and n==4: widths=[W*f for f in (.16,.34,.39,.11)]
+ if head[0]=='Station': widths=[W*f for f in (.1,.4,.39,.11)]
+ if head[0]=='Component / quantity': widths=[W*f for f in (.25,.16,.14,.09,.17,.19)]
+ if head[0]=='Colour': widths=[W*f for f in (.22,.14,.32,.32)]
  if head[0]=='Q': widths=[W*.08,W*.92]
  if head[0]=='Topic': widths=[W*f for f in (.41,.32,.27)]
  if n>=7: widths=[W/n]*n

@@ -136,29 +136,4 @@
       return 'Drop = '+i+' × '+r+' = '+fmt(drop)+' V ('+fmt(drop*100/24)+'%)\n' +
         'Load = 24 − '+fmt(drop)+' = '+fmt(24-drop)+' V\nPath loss = '+i+'² × '+r+' = '+fmt(i*drop)+' W';
     });
-
-  const responses = document.querySelectorAll('.response');
-  responses.forEach(box => {
-    const input = box.querySelector('textarea');
-    const button = box.querySelector('button');
-    const answer = box.querySelector('p');
-    function reveal(visible) {
-      answer.hidden = !visible;
-      button.setAttribute('aria-expanded',String(visible));
-      button.textContent = visible ? 'Hide answer' : 'Reveal answer';
-    }
-    input.addEventListener('input', () => {
-      button.disabled = !input.value.trim();
-      reveal(false);
-    });
-    button.addEventListener('click', () => reveal(answer.hidden));
-  });
-  document.querySelector('#clear').addEventListener('click', () => {
-    responses.forEach(box => {
-      const input = box.querySelector('textarea');
-      input.value = '';
-      input.dispatchEvent(new Event('input'));
-    });
-    responses[0].querySelector('textarea').focus();
-  });
 })();

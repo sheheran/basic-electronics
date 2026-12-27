@@ -1,6 +1,6 @@
 # Shared assets
 
-Chapter 1 remains self-contained. When a second approved lesson needs the same component, compare both uses before extracting a shared file.
+Chapter 1 remains self-contained. Chapters 2 and 3 load `lesson.css` and `lesson.js` for common layout, presentation navigation and assessment. Keep the chapter-specific controls beside each lesson. Test both chapters after editing these shared files.
 
 - Use `css/` for shared light theory panels, dark demonstration panels and presentation styles.
 - Use `js/` for small, locally loaded classic scripts. Bind controls within the relevant lesson and tolerate absent optional elements. Keep calculations specific to each chapter local.

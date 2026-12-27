@@ -1,120 +1,4 @@
-<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Practical Electronics: Chapter 2, Foundations of DC Electronics"><title>Practical Electronics | Chapter 02</title><style>
-:root{color-scheme:light;--ink:#14283b;--muted:#52677a;--blue:#195f9f;--line:#dbe4eb;--bg:#f4f7fa;--dark:#102638;--mint:#67e8c4}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-button,input,select{font:inherit}
-button,a,input,select{touch-action:manipulation}
-a{color:var(--blue)}
-button{cursor:pointer;border:1px solid #9ab2c8;border-radius:7px;padding:.45rem .8rem;background:white;color:var(--ink);font-weight:650}
-button:hover{background:#e6f0fa}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #d38b25;outline-offset:3px}
-[hidden]{display:none!important}
-.top{height:64px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:#fff;border-bottom:1px solid var(--line);gap:12px}
-.brand{text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.025em}
-.brand span{color:#7f9eb6}
-.top-actions{display:flex;align-items:center;gap:14px}
-.pdf-link{font-size:.9rem}
-.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:26px 32px 60px}
-aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
-.aside-title{font-size:.76rem;letter-spacing:.1em;font-weight:800;padding:10px 12px}
-.aside-title span{float:right;color:var(--muted)}
-nav a{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.88rem;line-height:1.35}
-nav a span{min-width:28px;font-variant-numeric:tabular-nums;color:#3978a9;font-weight:700}
-nav a:hover,nav a.active{background:#e2edf7;color:#174f82}
-aside .aside-foot{font-size:.75rem;color:var(--muted);padding:10px 12px}
-main{min-width:0;max-width:980px}
-.hero{padding:clamp(24px,5vw,55px);background:linear-gradient(130deg,#e6f0fa,#fff 75%);border:1px solid #d4e3ef;border-radius:16px}
-.eyebrow,.section-meta,.demo-label{font-size:.73rem;letter-spacing:.13em;font-weight:800;color:var(--blue)}
-h1{font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.07;letter-spacing:-.05em;margin:.6rem 0 1rem}
-h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.25;letter-spacing:-.025em;margin:.4rem 0 1rem}
-h3{font-size:1.13rem;margin:1.35rem 0 .5rem}
-p{margin:.65rem 0 1rem}
-.hero p{font-size:1.15rem;max-width:600px;color:var(--muted)}
-.hero-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:1.5rem 0}
-.hero-meta span{border-left:2px solid #90b2cf;padding-left:9px}
-.start{display:inline-block;background:#195f9f;color:white;text-decoration:none;padding:.65rem 1rem;border-radius:7px;font-weight:700}
-.intro,.lesson{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px);margin:22px 0}
-.small,.ref,figcaption{font-size:.86rem;color:var(--muted)}
-.ref{border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
-.equation{font-family:Cambria,"Times New Roman",serif;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;background:#edf4fa;border-left:3px solid #377cb6;border-radius:4px;padding:12px 16px;margin:12px 0;overflow-wrap:anywhere}
-.equation sub,.equation sup{font-size:.72em}
-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.91rem;display:block;overflow-x:auto}
-thead,tbody{width:100%}
-th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#eaf1f7;color:#214766;font-weight:700}
-tr:nth-child(even) td{background:#f8fafc}
-figure{margin:18px 0;border:1px solid var(--line);padding:12px;border-radius:9px}
-figure svg{width:100%;max-height:360px;display:block}
-figcaption{margin:8px 4px 0}
-.demo{background:var(--dark);color:#eef7ff;border-radius:12px;padding:22px;margin:22px 0}
-.demo-label{color:var(--mint)}
-.demo h3{font-size:1.35rem;margin:.4rem 0 1rem}
-.demo .small{color:#b5c9d9}
-.demo button{background:#203c51;color:#f2f8ff;border-color:#54768d}
-.demo button:hover,.demo button[aria-pressed=true]{background:#286451;border-color:#67e8c4}
-.demo input,.demo select{background:#19354a;color:white;border:1px solid #63849a;border-radius:5px;padding:7px;min-width:0}
-.demo input[type=range]{padding:0;accent-color:var(--mint);width:100%}
-.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.controls label,.demo>label{display:flex;flex-direction:column;gap:5px}
-.range{display:block!important;margin:12px 0}
-.range span{display:flex;justify-content:space-between}
-.range output{color:var(--mint);font-weight:700}
-.readout{display:block;font-size:1.3rem;font-weight:750;color:inherit;margin:14px 0;font-variant-numeric:tabular-nums}
-.demo .readout{color:var(--mint)}
-.demo svg{max-width:100%;display:block}
-.demo table th{background:#23485d;color:white}
-.demo table td{background:transparent!important;border-color:#36566a}
-.demo tr.active td{background:#286451!important}
-footer{font-size:.85rem;color:var(--muted);padding:16px}
-.present-bar{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:22px;padding:12px;z-index:6}
-.presenting .shell{display:block;max-width:1120px;padding-bottom:90px}
-.presenting main{max-width:none}
-.presenting aside,.presenting .hero,.presenting .intro,.presenting footer{display:none}
-.presenting .lesson{animation:appear .2s ease-out}
-.presenting .lesson h2{font-size:clamp(1.7rem,4vw,2.6rem)}
-@keyframes appear{from{opacity:.3;transform:translateY(5px)}
-to{opacity:1;transform:none}
-}
-@media(max-width:780px){.shell{display:block;padding:14px}
-.top{padding:0 12px}
-.brand{font-size:.9rem}
-.top-actions{gap:8px}
-.pdf-link{font-size:.78rem}
-aside{position:static;max-height:none;margin-bottom:14px}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-nav a{font-size:.78rem;padding:6px}
-.aside-foot{display:none}
-.demo{padding:14px}
-.hero{padding:25px}
-th,td{padding:6px 8px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
-}
-@media print{.top,aside,.hero .start,.present-bar,[data-web-only]{display:none!important}
-.shell{display:block;padding:0}
-.lesson{border:0;break-inside:auto}
-.lesson[hidden]{display:block!important}
-figure,table,.equation{break-inside:avoid}
-body{background:white}
-.hero{background:white}
-}
-
-
-.presenting .lesson {font-size:clamp(1rem,1.6vw,1.45rem)}
-
-.presenting .lesson :is(table,.equation,button,input,select) {font-size:1em}
-
-.presenting figure svg {max-height:540px}
-
-.presenting :is(.small,.ref,figcaption) {font-size:.9em}
-
-.presenting :focus {scroll-margin-block:95px}
-
-
-
-</style><link rel="stylesheet" href="dc.css"></head><body><header class="top"><a class="brand" href="#top">PE<span> / </span>Practical Electronics</a><div class="top-actions"><a href="../../handouts/chapter-02.pdf" class="pdf-link">PDF handout</a><button id="mode" type="button" aria-pressed="false">Present</button></div></header><div class="shell"><aside><div class="aside-title">CHAPTER 02 <span>5 HOURS</span></div><nav aria-label="Chapter contents"><a href="#s-2-1" data-nav="0"><span>2.1</span>Atomic structure and electric charge</a>
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Practical Electronics: Chapter 2, Foundations of DC Electronics"><title>Practical Electronics | Chapter 02</title><link rel="stylesheet" href="../../assets/lesson.css"><link rel="stylesheet" href="dc.css"></head><body><header class="top"><a class="brand" href="#top">PE<span> / </span>Practical Electronics</a><div class="top-actions"><a href="../../handouts/chapter-02.pdf" class="pdf-link">PDF handout</a><button id="mode" type="button" aria-pressed="false">Present</button></div></header><div class="shell"><aside><div class="aside-title">CHAPTER 02 <span>5 HOURS</span></div><nav aria-label="Chapter contents"><a href="#s-2-1" data-nav="0"><span>2.1</span>Atomic structure and electric charge</a>
 <a href="#s-2-2" data-nav="1"><span>2.2</span>Conventional current and electron flow</a>
 <a href="#s-2-3" data-nav="2"><span>2.3</span>Voltage, current, resistance and electrical potential</a>
 <a href="#s-2-4" data-nav="3"><span>2.4</span>Basic circuit structure and schematic symbols</a>
@@ -136,7 +20,7 @@ body{background:white}
 <h1>Foundations of<br>DC electronics</h1><p>Follow current through a circuit, predict a meter reading and trace the cause of a voltage drop.</p>
 <div class="hero-meta"><span>14 sections</span><span>5 teaching hours</span><span>6 interactive activities</span></div>
 <a class="start" href="#s-2-1">Start learning ↓</a>
-<p class="back"><a href="../../index.html">← Chapter 1 · Basic mathematics and digital logic</a></p></div>
+<p class="back"><a href="../../index.html">← Chapter 1 · Basic mathematics and digital logic</a> · <a href="../03/index.html">Chapter 3 →</a></p></div>
 <div class="intro"><h2>Learning outcomes</h2><p>At the end of this chapter, students should be able to:</p>
 <p>• Explain voltage, current, resistance, charge flow and reference potential.</p>
 <p>• Interpret DC circuit diagrams and identify nodes, branches and loops.</p>
@@ -539,52 +423,5 @@ body{background:white}
 <tr><td>Fault diagnosis and unintentional voltage drop</td><td>Chapter 13 contents: §§13.3.1, 13.3.3–13.3.5</td><td>Contents only; full sections not available</td></tr>
 </tbody></table><h3>R3 · Meter safety</h3><p>Fluke, <a href="https://media.fluke.com/d6882a66-83b2-4309-9ea7-b10800c2b791_original%20file.pdf#page=19">87V MAX Digital Multimeter Users Manual</a>. Continuity Tests (printed p. 13), Resistance Measurements (p. 15) and AC or DC Current Measurements (p. 21). The manual for the actual trainer meter takes precedence.</p>
 </section>
-<footer>Practical Electronics · Chapter 02 · <a href="../../index.html">Return to Chapter 1</a></footer></main></div><div class="present-bar" hidden><button id="prev" type="button">← Previous</button><span id="page-count" aria-live="polite"></span><button id="next" type="button">Next →</button></div>
-<script>const $=id=>document.getElementById(id);const on=(id,event,fn)=>$(id).addEventListener(event,fn);const put=(id,v)=>$(id).textContent=v;
-const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('[data-nav]')];let present=false,current=0;function show(i){current=Math.max(0,Math.min(lessons.length-1,i));lessons.forEach((s,j)=>s.hidden=present&&j!==current);links.forEach((a,j)=>{a.classList.toggle('active',j===current);if(j===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});put('page-count',`${current+1} / ${lessons.length}`);$('prev').disabled=current===0;$('next').disabled=current===lessons.length-1;if(present){
-
-  const heading = lessons[current].querySelector('h2');
-  heading.tabIndex = -1;
-  heading.focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'instant'});history.replaceState(null,'','#'+lessons[current].id);}}function setMode(v){present=v;document.body.classList.toggle('presenting',v);$('mode').setAttribute('aria-pressed',String(v));put('mode',v?'Exit presentation':'Present');document.querySelector('.present-bar').hidden=!v;show(current);if(!v){$('mode').focus({preventScroll:true});lessons[current].scrollIntoView({block:'start'});}}on('mode','click',()=>{if(!present){const i=lessons.findIndex(s=>s.getBoundingClientRect().bottom>100);if(i>=0)current=i;}setMode(!present);});on('prev','click',()=>show(current-1));on('next','click',()=>show(current+1));links.forEach((a,i)=>a.addEventListener('click',e=>{if(present)e.preventDefault();show(i);}));document.addEventListener('keydown', e => {
-  if (!present || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    setMode(false);
-    return;
-  }
-  if (e.target.closest('input,select,button,textarea,a,table,figure,.plot,[contenteditable]')) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    e.preventDefault();
-    show(current + (e.key === 'ArrowRight' ? 1 : -1));
-  }
-});
-const hashIndex=lessons.findIndex(s=>'#'+s.id===location.hash);show(hashIndex>=0?hashIndex:0);
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(present)return;const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible.length)show(Number(visible[0].target.dataset.index));},{rootMargin:'-85px 0px -65% 0px'});lessons.forEach(s=>observer.observe(s));}
-
-const scrollAreas = document.querySelectorAll('.lesson > table, .lesson > figure');
-function updateScrollAreas() {
-  for (const area of scrollAreas) {
-    const overflow = area.clientWidth && area.scrollWidth > area.clientWidth + 1;
-    const hint = area.previousElementSibling;
-    if (hint?.classList.contains('scroll-hint')) hint.hidden = !overflow;
-    if (overflow) {
-      area.tabIndex = 0;
-      area.setAttribute('aria-label', area.closest('.lesson').querySelector('h2').textContent + ' — scroll horizontally');
-    } else {
-      area.removeAttribute('tabindex');
-      area.removeAttribute('aria-label');
-    }
-  }
-}
-const sizes = new ResizeObserver(updateScrollAreas);
-scrollAreas.forEach(area => {
-  const hint = document.createElement('span');
-  hint.hidden = true;
-  hint.className = 'small scroll-hint';
-  hint.textContent = 'Scroll horizontally to see the full ' + (area.matches('table') ? 'table' : 'diagram') + ' →';
-  area.before(hint);
-  sizes.observe(area);
-});
-updateScrollAreas();
-</script><script src="dc.js"></script></body></html>
+<footer>Practical Electronics · Chapter 02 · <a href="../../index.html">Return to Chapter 1</a> · <a href="../03/index.html">Chapter 3 →</a></footer></main></div><div class="present-bar" hidden><button id="prev" type="button">← Previous</button><span id="page-count" aria-live="polite"></span><button id="next" type="button">Next →</button></div>
+<script src="../../assets/lesson.js"></script><script src="dc.js"></script></body></html>
