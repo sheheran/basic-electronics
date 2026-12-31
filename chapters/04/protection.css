@@ -1,0 +1,31 @@
+.boundary {border-left:4px solid #bb531c;background:#fff4e8;padding:1em}
+.lesson figure svg {min-width:540px;height:auto;max-height:none}
+.lesson, .intro, .hero, nav a {overflow-wrap:anywhere}
+.intro table {display:table;table-layout:fixed}
+#s-4-9 table:last-of-type td {height:3.5em}
+.quantity {display:flex;gap:1em;flex-wrap:wrap}
+.quantity input,.quantity select {display:block;font:inherit;color:var(--ink);padding:.55em;border-radius:6px;border:1px solid #64788b;max-width:100%;background:white}
+.quantity label {min-width:0;margin-bottom:.7em}
+.marks label {padding:.6em 0;font-size:1em;color:var(--ink)}
+.marks input {width:1.2em;height:1.2em;vertical-align:middle}
+.response [role=status],#score {display:block;color:#135589;font-weight:bold;margin:.5em 0}
+.demo .controls select {text-overflow:ellipsis}
+.demo .readout {border-top:1px solid #476375;padding-top:.8em}
+@media print {
+  [data-web-only] {display:none}
+  .lesson figure svg {min-width:0}
+}
+@media (max-width:420px) {
+  nav {grid-template-columns:1fr}
+  nav a {font-size:.88rem}
+  .hero h1 {font-size:1.95rem}
+}
+@media (scripting:none) {
+  [data-web-only], #mode {display:none}
+}
+.context {border-left:4px solid var(--blue);padding:1em;background:#edf5fc}
+summary {cursor:pointer;color:var(--blue);font-weight:700;padding:.8em 0}
+details {margin:1em 0;border-top:1px solid var(--line)}
+.response select[data-correct] {display:block;width:100%;padding:.65em;margin:.4em 0 1em;background:white;border:1px solid #64788b;border-radius:6px;color:var(--ink)}
+#heat {width:100%;height:2em}
+#match {align-self:end}

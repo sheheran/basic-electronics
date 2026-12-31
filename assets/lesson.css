@@ -1,0 +1,148 @@
+
+:root{color-scheme:light;--ink:#14283b;--muted:#52677a;--blue:#195f9f;--line:#dbe4eb;--bg:#f4f7fa;--dark:#102638;--mint:#67e8c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+button,input,select{font:inherit}
+button,a,input,select{touch-action:manipulation}
+a{color:var(--blue)}
+button{cursor:pointer;border:1px solid #9ab2c8;border-radius:7px;padding:.45rem .8rem;background:white;color:var(--ink);font-weight:650}
+button:hover{background:#e6f0fa}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d38b25;outline-offset:3px}
+[hidden]{display:none!important}
+.top{height:64px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:#fff;border-bottom:1px solid var(--line);gap:12px}
+.brand{text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.025em}
+.brand span{color:#7f9eb6}
+.top-actions{display:flex;align-items:center;gap:14px}
+.pdf-link{font-size:.9rem}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:26px 32px 60px}
+aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+.aside-title{font-size:.76rem;letter-spacing:.1em;font-weight:800;padding:10px 12px}
+.aside-title span{float:right;color:var(--muted)}
+nav a{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.88rem;line-height:1.35}
+nav a span{min-width:28px;font-variant-numeric:tabular-nums;color:#3978a9;font-weight:700}
+nav a:hover,nav a.active{background:#e2edf7;color:#174f82}
+aside .aside-foot{font-size:.75rem;color:var(--muted);padding:10px 12px}
+main{min-width:0;max-width:980px}
+.hero{padding:clamp(24px,5vw,55px);background:linear-gradient(130deg,#e6f0fa,#fff 75%);border:1px solid #d4e3ef;border-radius:16px}
+.eyebrow,.section-meta,.demo-label{font-size:.73rem;letter-spacing:.13em;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.07;letter-spacing:-.05em;margin:.6rem 0 1rem}
+h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.25;letter-spacing:-.025em;margin:.4rem 0 1rem}
+h3{font-size:1.13rem;margin:1.35rem 0 .5rem}
+p{margin:.65rem 0 1rem}
+.hero p{font-size:1.15rem;max-width:600px;color:var(--muted)}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:1.5rem 0}
+.hero-meta span{border-left:2px solid #90b2cf;padding-left:9px}
+.start{display:inline-block;background:#195f9f;color:white;text-decoration:none;padding:.65rem 1rem;border-radius:7px;font-weight:700}
+.intro,.lesson{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px);margin:22px 0}
+.small,.ref,figcaption{font-size:.86rem;color:var(--muted)}
+.ref{border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
+.equation{font-family:Cambria,"Times New Roman",serif;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;background:#edf4fa;border-left:3px solid #377cb6;border-radius:4px;padding:12px 16px;margin:12px 0;overflow-wrap:anywhere}
+.equation sub,.equation sup{font-size:.72em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.91rem;display:block;overflow-x:auto}
+thead,tbody{width:100%}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eaf1f7;color:#214766;font-weight:700}
+tr:nth-child(even) td{background:#f8fafc}
+figure{margin:18px 0;border:1px solid var(--line);padding:12px;border-radius:9px}
+figure svg{width:100%;max-height:360px;display:block}
+figcaption{margin:8px 4px 0}
+.demo{background:var(--dark);color:#eef7ff;border-radius:12px;padding:22px;margin:22px 0}
+.demo-label{color:var(--mint)}
+.demo h3{font-size:1.35rem;margin:.4rem 0 1rem}
+.demo .small{color:#b5c9d9}
+.demo button{background:#203c51;color:#f2f8ff;border-color:#54768d}
+.demo button:hover,.demo button[aria-pressed=true]{background:#286451;border-color:#67e8c4}
+.demo input,.demo select{background:#19354a;color:white;border:1px solid #63849a;border-radius:5px;padding:7px;min-width:0}
+.demo input[type=range]{padding:0;accent-color:var(--mint);width:100%}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.controls label,.demo>label{display:flex;flex-direction:column;gap:5px}
+.range{display:block!important;margin:12px 0}
+.range span{display:flex;justify-content:space-between}
+.range output{color:var(--mint);font-weight:700}
+.readout{display:block;font-size:1.3rem;font-weight:750;color:inherit;margin:14px 0;font-variant-numeric:tabular-nums}
+.demo .readout{color:var(--mint)}
+.demo svg{max-width:100%;display:block}
+.demo table th{background:#23485d;color:white}
+.demo table td{background:transparent!important;border-color:#36566a}
+.demo tr.active td{background:#286451!important}
+footer{font-size:.85rem;color:var(--muted);padding:16px}
+.present-bar{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:22px;padding:12px;z-index:6}
+.presenting .shell{display:block;max-width:1120px;padding-bottom:90px}
+.presenting main{max-width:none}
+.presenting aside,.presenting .hero,.presenting .intro,.presenting footer{display:none}
+.presenting .lesson{animation:appear .2s ease-out}
+.presenting .lesson h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}
+to{opacity:1;transform:none}
+}
+@media(max-width:780px){.shell{display:block;padding:14px}
+.top{padding:0 12px}
+.brand{font-size:.9rem}
+.top-actions{gap:8px}
+.pdf-link{font-size:.78rem}
+aside{position:static;max-height:none;margin-bottom:14px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav a{font-size:.78rem;padding:6px}
+.aside-foot{display:none}
+.demo{padding:14px}
+.hero{padding:25px}
+th,td{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+@media print{.top,aside,.hero .start,.present-bar,[data-web-only]{display:none!important}
+.shell{display:block;padding:0}
+.lesson{border:0;break-inside:auto}
+.lesson[hidden]{display:block!important}
+figure,table,.equation{break-inside:avoid}
+body{background:white}
+.hero{background:white}
+}
+
+
+.presenting .lesson {font-size:clamp(1rem,1.6vw,1.45rem)}
+
+.presenting .lesson :is(table,.equation,button,input,select) {font-size:1em}
+
+.presenting figure svg {max-height:540px}
+
+.presenting :is(.small,.ref,figcaption) {font-size:.9em}
+
+.presenting :focus {scroll-margin-block:95px}
+
+
+
+
+.hero .back {font-size:.95rem;margin:1.4rem 0 0}
+.lesson {overflow-wrap:anywhere}
+.lesson figure {overflow-x:auto}
+.lesson figure svg {min-width:425px;max-width:760px;margin:auto}
+.lesson figure figcaption {text-align:center}
+.demo .plot {background:#f6fafc;border-radius:8px;margin:1rem 0;overflow:auto}
+.demo .plot svg {width:100%;min-width:410px;max-width:690px;margin:auto}
+.demo .controls {grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+.demo .controls label {min-width:0}
+.demo .controls :is(select,input) {width:100%}
+.demo [aria-invalid=true] {border-color:#ffc279}
+.demo .readout {font-size:1.07em;line-height:1.7;white-space:pre-line}
+.demo select,.demo input,textarea,button {min-height:44px}
+.response {padding-bottom:1.3em;margin-bottom:1.2em;border-bottom:1px solid var(--line)}
+.response label {display:block;color:var(--muted);font-size:.94em}
+.response textarea {display:block;resize:vertical;width:100%;font:inherit;color:var(--ink);padding:.65em;border:1px solid #8298aa;border-radius:6px;margin:.35em 0 .65em}
+.response p {background:#e8f5ef;padding:.8em;border-radius:6px}
+.question {font-weight:650}
+@media(max-width:480px){
+  .lesson figure {margin-inline:-8px;padding:6px}
+  .lesson .equation {font-size:1rem}
+  .present-bar {gap:8px;padding:8px}
+  .present-bar button {padding-inline:.5em}
+}
+@media print {
+  .lesson figure svg {min-width:0}
+  .scroll-hint {display:none}
+}
+@media (max-width:580px){
+  .demo .plot:not([hidden])::before {display:block;content:'Scroll across the diagram →';padding:.4rem .8rem;font-size:.82rem;color:#36566a}
+}

@@ -1,0 +1,10 @@
+
+.equipment-case,.next-check {padding:.8em 1em;border-left:4px solid #195f9f;background:#eef5fc;color:#14283b}
+.next-check {border-color:#08745b;background:#eaf7f2}
+.next-check::before {content:"Next check · ";font-weight:bold;color:#11634f}
+.system-map {overflow:auto;padding:.5em}
+.system-map svg {width:100%;min-width:550px;display:block}
+.further {border-top:1px solid #b8cadb;margin-top:1.5em}
+.further summary {color:#195f9f;font-weight:700;padding:1em 0;cursor:pointer}
+@media(max-width:700px){.system-map::before {content:"Scroll across the equipment map →";font-size:.85em}}
+@media print {.system-map svg{min-width:0}.further::details-content{content-visibility:visible}}

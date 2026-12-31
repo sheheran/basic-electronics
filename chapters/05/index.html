@@ -1,0 +1,942 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Practical Electronics: Chapter 5, Transistors, MOSFETs and Switching Circuits"><title>Practical Electronics | Chapter 05 · v0.1.0-preview</title><link rel="stylesheet" href="../../assets/lesson.css"><link rel="stylesheet" href="switching.css"></head><body><header class="top"><a class="brand" href="#top">PE<span> / </span>Practical Electronics</a><div class="top-actions"><a href="../../handouts/chapter-05.pdf" class="pdf-link">PDF handout</a><button id="mode" type="button" aria-pressed="false">Present</button></div></header><div class="shell"><aside><div class="aside-title">CHAPTER 05 <span>5 HOURS</span></div><nav aria-label="Chapter contents"><a href="#s-5-1" data-nav="0"><span>5.1</span>From controller decision to equipment action</a>
+<a href="#s-5-2" data-nav="1"><span>5.2</span>Bipolar junction transistors: NPN and PNP</a>
+<a href="#s-5-3" data-nav="2"><span>5.3</span>BJT switching and base resistance</a>
+<a href="#s-5-4" data-nav="3"><span>5.4</span>Amplification, bias and basic transistor checks</a>
+<a href="#s-5-5" data-nav="4"><span>5.5</span>MOSFETs, gate drive and threshold voltage</a>
+<a href="#s-5-6" data-nav="5"><span>5.6</span>Low-side and high-side switching</a>
+<a href="#s-5-7" data-nav="6"><span>5.7</span>Device selection, power loss and heating</a>
+<a href="#s-5-8" data-nav="7"><span>5.8</span>Inductive loads, relay drivers and PWM</a>
+<a href="#s-5-9" data-nav="8"><span>5.9</span>Motor direction and H-bridge concept</a>
+<a href="#s-5-10" data-nav="9"><span>5.10</span>Troubleshooting switching circuits</a>
+<a href="#s-5-11" data-nav="10"><span>5.11</span>Supervised practical exercises</a>
+<a href="#assessment" data-nav="11"><span></span>Assessment and review</a>
+<a href="#summary" data-nav="12"><span></span>Chapter summary</a>
+<a href="#references" data-nav="13"><span></span>Textbook and technical references</a>
+</nav><p class="aside-foot"><a href="../04/index.html">← Chapter 4</a> · 50-hour course</p></aside>
+<main id="top"><div class="hero"><div class="eyebrow">v0.1.0-preview · OUTPUT STAGES / CHAPTER 05</div>
+<h1>Transistors, MOSFETs<br>and switching circuits</h1>
+<p>The display says ON. Why is the relay silent? Trace the command and the load current separately.</p>
+<div class="hero-meta"><span>11 sections</span><span>5 teaching hours</span><span>6 interactive activities</span></div>
+<a class="start" href="#s-5-1">Start learning ↓</a><p class="back">Prerequisites · <a href="../../index.html">Chapter 1</a> · <a href="../02/index.html">Chapter 2</a> · <a href="../03/index.html">Chapter 3</a> · <a href="../04/index.html">Chapter 4</a></p></div>
+<noscript>Use the static examples and worksheet. Enable JavaScript for controls and scoring.</noscript>
+<div class="intro"><h2>Learning outcomes</h2><p>A refrigeration controller detects that cooling is required. Its display indicates that the output is ON, but the relay does not click. A DC fan does not start, or its driver becomes hot. A monitoring device switches its indicator correctly but cannot drive a larger load.</p>
+<p>The controller has made a decision, but something between that decision and the actual load may not be working. Transistors and MOSFETs are commonly found in this part of a system. They allow a low-power control signal to control a separate electrical power path.</p>
+<p>The goal is to understand the circuit's purpose, identify the direction of control and power, predict the normal measurements and choose the next safe diagnostic check. This is not a course in semiconductor fabrication or precision power-converter design.</p><table id="outcomes"><thead><tr><th>Students can…</th><th>Evidence</th></tr></thead><tbody><tr><td>Separate the control signal and load power paths</td><td>Trace both paths in a control board diagram</td></tr><tr><td>Identify BJT and MOSFET terminals and basic switching states</td><td>Recognize NPN, PNP, N-channel and P-channel symbols; distinguish cutoff, partial conduction and ON</td></tr><tr><td>Explain why the input and output voltages can differ</td><td>Interpret a low-side switching node using a common 0 V reference</td></tr><tr><td>Calculate an approximate LED load current, BJT base current and switch power loss</td><td>Complete rounded examples with units and stated assumptions</td></tr><tr><td>Select an appropriate switching approach</td><td>Compare actual gate drive, load, ratings, protection and thermal conditions</td></tr><tr><td>Explain relay/fan switching and PWM</td><td>Identify the flyback current path and interpret duty cycle without assuming exact motor speed</td></tr><tr><td>Recognize a common diagnostic signature and choose a safe follow-up</td><td>Interpret provided readings, then test an intact low-voltage training circuit</td></tr></tbody></table><p class="boundary">Physical work requires instructor approval and supervision. Use only isolated 5 V DC trainers limited to 30 mA or disconnected parts. Read Section 5.11 first. All relay, fan, bridge and fault examples are paper exercises only.</p></div>
+<section class="lesson" id="s-5-1" data-index="0" data-minutes="15"><div class="section-meta">SECTION 5.1 · 15 MIN</div><h2>From controller decision to equipment action</h2>
+<h3>Recurring equipment situations</h3>
+<p>• <strong>A — Refrigeration controller:</strong> temperature sensor → decision logic → relay output stage → cooling command. The actual appliance mains circuit is outside this chapter. Study only its functional blocks.</p>
+<p>• <strong>B — Low-voltage fan controller:</strong> control signal → gate driver/MOSFET → DC fan supplied by a separate power path. A speed command is not proof of rotation.</p>
+<p>• <strong>C — PCB indicator or output module:</strong> logic output → transistor and bias resistor → indicator or other small DC load. This is the physical training example.</p>
+<figure id="fig-5-01" data-print-height="168">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.1 — From input to action (functional block diagram).">
+<title>Figure 5.1 — From input to action (functional block diagram).</title>
+<desc>Blue signal links control the driver. Power comes from the protected supply. Dashed feedback confirms response. Functional map only.</desc>
+<path d="M15.0 67h130v36h-130Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="80" y="90" text-anchor="middle" font-size="15" fill="#183750">Sensor</text>
+<path d="M185.0 67h130v36h-130Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="250" y="90" text-anchor="middle" font-size="15" fill="#183750">Controller</text>
+<path d="M355.0 67h130v36h-130Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="420" y="90" text-anchor="middle" font-size="15" fill="#183750">Driver</text>
+<path d="M525.0 67h130v36h-130Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="590" y="90" text-anchor="middle" font-size="15" fill="#183750">Load</text>
+<path d="M145 85H185M315 85H355" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(185 85) rotate(0)" d="M0 0L-13 -6V6Z" fill="#195f9f"/>
+<path transform="translate(355 85) rotate(0)" d="M0 0L-13 -6V6Z" fill="#195f9f"/>
+<path d="M130.0 7h164v36h-164Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="212" y="30" text-anchor="middle" font-size="15" fill="#183750">Protected DC</text>
+<path d="M294 25H420V67M485 85H525M590 103V146H32" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<path transform="translate(420 67) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<path transform="translate(525 85) rotate(0)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<path transform="translate(250 146) rotate(180)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<text x="400" y="164" text-anchor="middle" font-size="15" fill="#08745b">Power return</text>
+<text x="335" y="57" text-anchor="middle" font-size="14" fill="#195f9f">Signal</text>
+<path d="M655 85H669V202H169V96H185" stroke="#ad3a1d" fill="none" stroke-dasharray="6 5" stroke-width="2"/>
+<path transform="translate(185 96) rotate(0)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<text x="391" y="195" text-anchor="middle" font-size="15" fill="#ad3a1d">Observed response / feedback</text>
+<text x="98" y="167" text-anchor="middle" font-size="15" fill="#183750">0 V reference</text>
+</svg>
+<figcaption>Figure 5.1 — From input to action (functional block diagram). Blue signal links control the driver. Power comes from the protected supply. Dashed feedback confirms response. Functional map only.</figcaption>
+</figure>
+<p class="context"><strong>Equipment question:</strong> Why can an indicator on a controller say ON while the fan connected to its output remains stationary?</p>
+<p>The controller output is a signal, not necessarily a power source suitable for the load. A transistor stage provides the interface. A signal from logic can be only a few volts and milliamperes; the load may require a different voltage and appreciably more current. The supply furnishes the load energy. The transistor does not create energy.</p>
+<p>The three questions to ask on a real board:</p>
+<p>1. Is the correct command reaching the driver?</p>
+<p>2. Is the driver controlling the power path as expected?</p>
+<p>3. Does the load have the correct supply and return path, and does it actually operate?</p>
+<p>A driver can be discrete (one transistor, resistor and protection diode) or integrated (several transistors, logic and protection in one IC). A mechanical relay can also act as a switch, but its coil first needs a driver. Neither a displayed command nor a voltage on one terminal confirms that the whole path is working.</p>
+<p><strong>Recall Chapters 1–4:</strong> logic decisions, Ohm's law, current return paths, component functions, meter reference nodes, connection heating and inductive protection. Conventional current is used throughout.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> A correct controller indication shows what the controller intends, not necessarily what its output pin or load is doing. On an approved low-voltage trainer, compare command, driver input, switched node and load voltage. Keep the actual compressor/mains output conceptual.</p>
+</section>
+<section class="lesson" id="s-5-2" data-index="1" data-minutes="25"><div class="section-meta">SECTION 5.2 · 25 MIN</div><h2>Bipolar junction transistors: NPN and PNP</h2>
+<p class="context"><strong>Equipment question:</strong> A small three-pin component beside a relay is marked Q1. What is likely to be its job?</p>
+<p>A BJT (bipolar junction transistor) has three terminals: base (B), collector (C) and emitter (E). In a typical switching stage, a small base current enables a larger collector current supplied through the load. Silicon junction behaviour explains why base drive needs a suitable voltage and resistor. P-type and N-type semiconductor regions form the junctions. The names refer to charge-carrier types; they are not simply positive and negative supply terminals.</p>
+<table id="bjt-types"><thead><tr><th>Type</th><th>Typical switching arrangement</th><th>What enables conduction</th></tr></thead><tbody><tr><td>NPN</td><td>Emitter near the 0 V rail; load between positive supply and collector</td><td>Base made positive relative to emitter through a current-limiting drive</td></tr><tr><td>PNP</td><td>Emitter near the positive rail; load between collector and 0 V</td><td>Base made negative relative to emitter through a current-limiting drive</td></tr></tbody></table>
+<p>The emitter arrow points outward on an NPN and inward on a PNP. Package pin order is not universal. Verify the exact manufacturer, part number and package before identifying terminals.</p>
+<figure id="fig-5-02" data-print-height="150">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.2 — BJT identification.">
+<title>Figure 5.2 — BJT identification.</title>
+<desc>Emitter arrow points out for NPN, in for PNP. Package shape does not identify terminals.</desc>
+<g transform="translate(150 105) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="106" y="20" text-anchor="middle" font-size="15" fill="#195f9f">NPN</text>
+<text x="48" y="110" text-anchor="middle" font-size="15" fill="#183750">B</text>
+<text x="150" y="47" text-anchor="middle" font-size="15" fill="#183750">C</text>
+<text x="150" y="176" text-anchor="middle" font-size="15" fill="#183750">E</text>
+<g transform="translate(380 105) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-34 14) rotate(210)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="336" y="20" text-anchor="middle" font-size="15" fill="#195f9f">PNP</text>
+<text x="278" y="110" text-anchor="middle" font-size="15" fill="#183750">B</text>
+<text x="380" y="47" text-anchor="middle" font-size="15" fill="#183750">C</text>
+<text x="380" y="176" text-anchor="middle" font-size="15" fill="#183750">E</text>
+<path d="M508 46h94v70h-94ZM525 116v46M555 116v46M585 116v46" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="555" y="186" text-anchor="middle" font-size="15" fill="#183750">Verify pinout</text>
+</svg>
+<figcaption>Figure 5.2 — BJT identification. Emitter arrow points out for NPN, in for PNP. Package shape does not identify terminals.</figcaption>
+</figure>
+<p><strong>Operating regions:</strong></p>
+<table id="regions"><thead><tr><th>Region</th><th>Physical behaviour</th><th>Typical application</th></tr></thead><tbody><tr><td>Cutoff</td><td>Very little collector current</td><td>Switch OFF</td></tr><tr><td>Forward active</td><td>Collector current is influenced by base drive; substantial voltage may remain across the device</td><td>Amplification, or an inadequately driven switch</td></tr><tr><td>Saturation</td><td>Collector-emitter voltage becomes small when sufficient base drive is available</td><td>Switch ON</td></tr></tbody></table>
+<p>For a typical silicon NPN carrying modest current, base-emitter voltage often lies near 0.7 V. It is not a fixed turn-on voltage independent of current, temperature or device. A reading close to 0.7 V does not prove the collector circuit can deliver the required current.</p>
+<p>In the forward-active region only, the simplified relationship is:</p>
+<div class="equation">I<sub>C</sub>  ≈  β I<sub>B</sub></div>
+<p>• I<sub>C</sub>: collector current (A); I<sub>B</sub>: base current (A); β: dimensionless current gain.</p>
+<p>• Gain varies between components and with current and temperature. This is not a saturation model.</p>
+<p>• Current cannot exceed what the external supply and load path can provide.</p>
+<p class="worked"><strong>Worked example 5.1:</strong> A transistor is operating in its active region with I<sub>B</sub>=0.10 mA and an assumed gain of 80. Estimate I<sub>C</sub>=80 × 0.10=8 mA, provided the collector circuit supports that operating point. The calculation is a useful explanation of controlling a larger current, not a guaranteed component rating.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> If the transistor package appears intact, its internal junctions can still be damaged. Identify the device and terminals before concluding what any measurement means.</p>
+</section>
+<section class="lesson" id="s-5-3" data-index="2" data-minutes="30"><div class="section-meta">SECTION 5.3 · 30 MIN</div><h2>BJT switching and base resistance</h2>
+<p class="context"><strong>Equipment question:</strong> An indicator LED does not light even though the controller is commanding it ON.</p>
+<p>Use a small NPN low-side switch. "Low-side" means the switch is between the load and the 0 V return.</p>
+<figure id="fig-5-03" data-print-height="234">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.3 — NPN low-side LED driver (schematic).">
+<title>Figure 5.3 — NPN low-side LED driver (schematic).</title>
+<desc>TP1 drives TP2 through 3.9 kΩ. The LED cathode feeds the collector at TP3. Return is common.</desc>
+<g transform="translate(90 0) scale(1)">
+<g transform="translate(365 205) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<path d="M365 155V120M365 255V282H34M34 205H121M161 205H275M215 205V224M215 264V282" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(141 205) scale(1)">
+<path d="M-20 -8h40v16h-40Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(215 244) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="215" cy="205" r="4" fill="#183750"/>
+<circle cx="215" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="132" r="4" fill="#183750"/>
+<circle cx="34" cy="205" r="4" fill="#183750"/>
+<circle cx="34" cy="282" r="4" fill="#183750"/>
+<text x="70" y="192" text-anchor="middle" font-size="15" fill="#183750">0 / 5 V</text>
+<text x="140" y="182" text-anchor="middle" font-size="15" fill="#183750">3.9 kΩ</text>
+<text x="165" y="248" text-anchor="middle" font-size="15" fill="#183750">100 kΩ</text>
+<text x="66" y="302" text-anchor="middle" font-size="15" fill="#183750">TP0 · 0 V</text>
+<text x="58" y="225" text-anchor="middle" font-size="15" fill="#183750">TP1</text>
+<text x="239" y="190" text-anchor="middle" font-size="15" fill="#183750">TP2 · B</text>
+<text x="415" y="139" text-anchor="middle" font-size="15" fill="#183750">TP3 · C</text>
+<text x="384" y="262" text-anchor="middle" font-size="15" fill="#183750">E</text>
+<text x="300" y="28" text-anchor="middle" font-size="15" fill="#183750">+5 V DC</text>
+<circle cx="365" cy="24" r="4" fill="#183750"/>
+<path d="M365 24V32M365 72V76" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(365 52) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="416" y="58" text-anchor="middle" font-size="15" fill="#183750">330 Ω</text>
+<g transform="translate(365 101) scale(1)">
+<path d="M0 25V11M-12 11H12M-12 -11H12L0 11ZM0 -11V-25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">A</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">K</text>
+</g>
+<path d="M365 120V126M346 94l-19 -13M346 106l-19 -13" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(327 81) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<path transform="translate(327 93) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<text x="277" y="104" text-anchor="middle" font-size="15" fill="#183750">Red LED</text>
+</g>
+</svg>
+<figcaption>Figure 5.3 — NPN low-side LED driver (schematic). TP1 drives TP2 through 3.9 kΩ. The LED cathode feeds the collector at TP3. Return is common.</figcaption>
+</figure>
+<p>The 100 kΩ resistor connects base to emitter/0 V, defining OFF if the command is disconnected. In the ON state it also carries a small current.</p>
+<p>With a red LED model of 2.0 V and an assumed saturated collector-emitter drop of 0.2 V:</p>
+<div class="equation">I<sub>L</sub>  ≈  (V<sub>S</sub> − V<sub>F</sub> − V<sub>CE(sat)</sub>) / R<sub>L</sub></div>
+<p>where V<sub>S</sub> in this equation is the supply (V), V<sub>F</sub> the LED drop (V), V<sub>CE(sat)</sub> the saturated switch drop (V), and R<sub>L</sub> the series resistance (Ω). Valid for a forward-conducting LED with a saturated switch and positive available voltage. Load current I<sub>L</sub>=I<sub>C</sub>.</p>
+<p>To estimate drive, use a deliberately conservative switching ratio, often called forced beta:</p>
+<div class="equation">I<sub>B,target</sub>=(I<sub>C</sub>) / β<sub>forced</sub>,   R<sub>B</sub> ≈ (V<sub>cmd</sub> − V<sub>BE</sub>) / I<sub>B,target</sub></div>
+<p>This is an estimate before allowing for the pull-down, resistor tolerance and the drive source's ability to supply current. Use a part's saturation test conditions, not its nominal active-region gain, to choose the ratio. V<sub>cmd</sub> is measured relative to the emitter in this circuit. A real GPIO's guaranteed high voltage and sourcing limits must be checked. Never connect base directly to a voltage source.</p>
+<p class="worked"><strong>Worked example 5.2 — Practical LED driver.</strong> With V<sub>S</sub>=V<sub>cmd</sub>=5 V, R<sub>L</sub>=330 Ω, V<sub>F</sub>=2 V, and V<sub>CE(sat)</sub>=0.2 V:</p>
+<p>• Load current: (5 − 2 − 0.2)/330=8.5 mA, approximately.</p>
+<p>• With a forced ratio of 10, target base current is about 0.85 mA.</p>
+<p>• With V<sub>BE</sub>=0.8 V, estimated R<sub>B</sub>=4.2/0.00085 ≈ 4.9 kΩ.</p>
+<p>• Choose 3.9 kΩ for the trainer. Nominal resistor current is 4.2/3900 ≈ 1.08 mA; subtract the pull-down current 0.8/100000=0.008 mA. Base current is about 1.07 mA.</p>
+<p>• The source can supply about 1.1 mA in the example. Nominal drive exceeds the illustrative target. Confirm the actual part, tolerances, voltage and saturation; don't treat the calculation as a guarantee.</p>
+<p>• The LED resistor dissipates approximately I<sub>L</sub>²R<sub>L</sub>=0.024 W. The laboratory uses a resistor rated at least 0.25 W.</p>
+<p>The onsemi 2N3904 datasheet specifies a maximum saturation drop of 0.2 V at 10 mA collector and 1 mA base current, under its stated test conditions. The example is comparable in scale; it does not establish identical behaviour for every transistor. [R4]</p>
+<figure id="fig-5-04" data-print-height="179">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 245" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.4 — BJT switching comparison.">
+<title>Figure 5.4 — BJT switching comparison.</title>
+<desc>Same load as Figure 5.3. Predictions only. The OFF collector voltage depends on the LED and meter.</desc>
+<g transform="translate(12 0) scale(0.48)">
+<g transform="translate(365 205) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<path d="M365 155V120M365 255V282H34M34 205H121M161 205H275M215 205V224M215 264V282" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(141 205) scale(1)">
+<path d="M-20 -8h40v16h-40Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(215 244) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="215" cy="205" r="4" fill="#183750"/>
+<circle cx="215" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="132" r="4" fill="#183750"/>
+<circle cx="34" cy="205" r="4" fill="#183750"/>
+<circle cx="34" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="24" r="4" fill="#183750"/>
+<path d="M365 24V32M365 72V76" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(365 52) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(365 101) scale(1)">
+<path d="M0 25V11M-12 11H12M-12 -11H12L0 11ZM0 -11V-25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M365 120V126M346 94l-19 -13M346 106l-19 -13" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(327 81) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<path transform="translate(327 93) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="110" y="164" text-anchor="middle" font-size="15" fill="#195f9f">0 V · cutoff</text>
+<text x="110" y="191" text-anchor="middle" font-size="15" fill="#183750">0 mA</text>
+<text x="110" y="217" text-anchor="middle" font-size="15" fill="#183750">Collector unknown</text>
+<g transform="translate(238 0) scale(0.48)">
+<g transform="translate(365 205) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<path d="M365 155V120M365 255V282H34M34 205H121M161 205H275M215 205V224M215 264V282" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(141 205) scale(1)">
+<path d="M-20 -8h40v16h-40Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(215 244) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="215" cy="205" r="4" fill="#183750"/>
+<circle cx="215" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="132" r="4" fill="#183750"/>
+<circle cx="34" cy="205" r="4" fill="#183750"/>
+<circle cx="34" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="24" r="4" fill="#183750"/>
+<path d="M365 24V32M365 72V76" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(365 52) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(365 101) scale(1)">
+<path d="M0 25V11M-12 11H12M-12 -11H12L0 11ZM0 -11V-25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M365 120V126M346 94l-19 -13M346 106l-19 -13" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(327 81) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<path transform="translate(327 93) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="336" y="164" text-anchor="middle" font-size="15" fill="#195f9f">5 V · 47 kΩ</text>
+<text x="336" y="191" text-anchor="middle" font-size="15" fill="#183750">3.254 mA</text>
+<text x="336" y="217" text-anchor="middle" font-size="15" fill="#183750">1.93 V · partial</text>
+<g transform="translate(464 0) scale(0.48)">
+<g transform="translate(365 205) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<path d="M365 155V120M365 255V282H34M34 205H121M161 205H275M215 205V224M215 264V282" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(141 205) scale(1)">
+<path d="M-20 -8h40v16h-40Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(215 244) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="215" cy="205" r="4" fill="#183750"/>
+<circle cx="215" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="132" r="4" fill="#183750"/>
+<circle cx="34" cy="205" r="4" fill="#183750"/>
+<circle cx="34" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="24" r="4" fill="#183750"/>
+<path d="M365 24V32M365 72V76" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(365 52) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(365 101) scale(1)">
+<path d="M0 25V11M-12 11H12M-12 -11H12L0 11ZM0 -11V-25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M365 120V126M346 94l-19 -13M346 106l-19 -13" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(327 81) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<path transform="translate(327 93) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="562" y="164" text-anchor="middle" font-size="15" fill="#195f9f">5 V · 3.9 kΩ</text>
+<text x="562" y="191" text-anchor="middle" font-size="15" fill="#183750">8.485 mA</text>
+<text x="562" y="217" text-anchor="middle" font-size="15" fill="#183750">0.20 V · saturated</text>
+</svg>
+<figcaption>Figure 5.4 — BJT switching comparison. Same load as Figure 5.3. Predictions only. The OFF collector voltage depends on the LED and meter.</figcaption>
+</figure>
+<div class="demo" id="d1" data-web-only><div class="demo-label">PREDICT / TEST · D1</div><h3>BJT driver</h3><p>Predict how extra base resistance affects the LED. Model only · use 3.9 kΩ in the lab.</p><label>Command<select id="cmd"><option>HIGH</option><option>LOW</option></select></label><label>Base resistor (kΩ)<select id="base"><option>3.9</option><option>47</option><option>100</option></select></label><output class="readout" aria-live="polite"></output></div>
+<h3>D1 · BJT driver</h3>
+<p>At HIGH assume 0.8 V B–E, 2 V across the LED, 0.2 V minimum C–E and illustrative active gain 40. The forced drive target is one tenth of the load limit. LOW gives zero model current and loss.</p>
+<p>At HIGH, I<sub>B</sub> = max(0, 4.2/R<sub>B</sub> − 0.8/100000) A and I<sub>C</sub> = min(40 I<sub>B</sub>, 2.8/330) A with resistance in Ω. Then V<sub>CE</sub>=5 − 2 − 330I<sub>C</sub> and P<sub>CE</sub>=V<sub>CE</sub>I<sub>C</sub>.</p>
+<table id="estimates"><thead><tr><th>Command / resistor</th><th>Base current</th><th>Load current</th><th>V<sub>CE</sub></th><th>Interpretation</th></tr></thead><tbody><tr><td>LOW / any</td><td>0</td><td>0</td><td>Not modelled</td><td>OFF</td></tr><tr><td>HIGH / 3.9 kΩ</td><td>1.07 mA</td><td>8.5 mA</td><td>0.2 V</td><td>Model saturated; drive target met</td></tr><tr><td>HIGH / 47 kΩ</td><td>0.081 mA</td><td>3.3 mA</td><td>1.93 V</td><td>Partial conduction; drive target not met</td></tr><tr><td>HIGH / 100 kΩ</td><td>0.034 mA</td><td>1.36 mA</td><td>2.55 V</td><td>Partial conduction; drive target not met</td></tr></tbody></table>
+<p>The two larger resistances are simulation-only choices; the physical lab uses the verified 3.9 kΩ network. Compare the power lost across the transistor: roughly 1.7 mW, 6.3 mW and 3.5 mW in the three ON-command cases, ignoring base-path power. More resistance is not a universal cure for heating.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> A normal command and low collector voltage are consistent with a conducting driver, but a dark LED can still indicate an open LED, inadequate supply or current-path failure. Measure the resistor drop and infer actual branch current rather than assuming ON.</p>
+</section>
+<section class="lesson" id="s-5-4" data-index="3" data-minutes="25"><div class="section-meta">SECTION 5.4 · 25 MIN</div><h2>Amplification, bias and basic transistor checks</h2>
+<p class="context"><strong>Equipment question:</strong> Why does a transistor in a sensor amplifier behave differently from the one driving a relay?</p>
+<p>A switch generally operates near cutoff or a low-drop ON state. An amplifier uses a controlled intermediate operating point so that changes in a signal can produce changes in output. Bias components establish that operating point.</p>
+<p>A common-emitter amplifier can turn small input changes into larger output-voltage changes using external supply power; an increase in collector current increases the drop across its collector resistor, causing collector voltage to fall. If it reaches either limit, its output can clip. An emitter follower (common collector) is commonly used as a buffer; its AC voltage gain is near unity in normal operation, with current drive capability. Common base is a further configuration, not a design topic here.</p>
+<p class="worked"><strong>Worked example 5.3 — Signal interpretation, not amplifier design.</strong> For an illustrative common-emitter stage with a 5 V supply and 1 kΩ collector resistor, assume the active operating point changes from 1 mA to 2 mA. Collector voltage changes from 5 − 1=4 V to 5 − 2=3 V. It moves in the opposite direction to the collector current. This is why a changing signal can be inverted; actual gain depends on the circuit and operating conditions.</p>
+<figure id="fig-5-05" data-print-height="190">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.5 — Amplifier versus switch.">
+<title>Figure 5.5 — Amplifier versus switch.</title>
+<desc>Small signals invert around a DC bias point. The switched collector falls when commanded high. Illustrative traces only.</desc>
+<g transform="translate(205 150) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<path d="M205 30V40M205 80V100M205 90H264M205 200V220M115 150H110" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(205 60) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="160" y="66" text-anchor="middle" font-size="15" fill="#183750">RC</text>
+<circle cx="205" cy="90" r="4" fill="#183750"/>
+<text x="205" y="22" text-anchor="middle" font-size="15" fill="#183750">+5 V</text>
+<text x="205" y="242" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<path d="M8.0 132h102v36h-102Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="59" y="155" text-anchor="middle" font-size="15" fill="#183750">Bias + in</text>
+<text x="269" y="82" text-anchor="middle" font-size="15" fill="#183750">Out</text>
+<text x="375" y="30" text-anchor="middle" font-size="15" fill="#183750">Biased · input</text>
+<text x="565" y="30" text-anchor="middle" font-size="15" fill="#183750">Command</text>
+<text x="375" y="138" text-anchor="middle" font-size="15" fill="#183750">Collector</text>
+<text x="565" y="138" text-anchor="middle" font-size="15" fill="#183750">Collector</text>
+<path d="M300 80H450M300 190H450M490 100H640M490 210H640" fill="none" stroke="#93aaba" stroke-width="2" stroke-linejoin="round"/>
+<path d="M300 80q37 -32 75 0t75 0M490 100h40v-45h70v45h40" fill="none" stroke="#195f9f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M300 190q37 70 75 0t75 0M490 165h40v45h70v-45h40" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<text x="477" y="244" text-anchor="middle" font-size="15" fill="#183750">Voltage vs time →   ·   conceptual</text>
+</svg>
+<figcaption>Figure 5.5 — Amplifier versus switch. Small signals invert around a DC bias point. The switched collector falls when commanded high. Illustrative traces only.</figcaption>
+</figure>
+<h3>Testing a disconnected BJT</h3>
+<p>A multimeter's diode mode passes a small test current and shows junction voltage. A typical good ordinary silicon junction can show roughly 0.5–0.8 V on the referenced meter, with a non-conducting indication in reverse. Before diode or resistance measurements, isolate the power source, have the instructor confirm absence of voltage and safely remove stored energy using the approved procedure. Use correct V/Ω and COM terminals; check the actual meter manual. [R8]</p>
+<figure id="fig-5-06" data-print-height="177">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 242" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.6 — BJT junction checks.">
+<title>Figure 5.6 — BJT junction checks.</title>
+<desc>Forward pairs shown for a loose device. Reverse both probes for each test. Leave the base open for C–E checks.</desc>
+<g transform="translate(150 105) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-4 32) rotate(30)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="106" y="20" text-anchor="middle" font-size="15" fill="#195f9f">NPN</text>
+<text x="48" y="110" text-anchor="middle" font-size="15" fill="#183750">B</text>
+<text x="150" y="47" text-anchor="middle" font-size="15" fill="#183750">C</text>
+<text x="150" y="176" text-anchor="middle" font-size="15" fill="#183750">E</text>
+<text x="115" y="203" text-anchor="middle" font-size="15" fill="#ad3a1d">Red B · black E</text>
+<text x="115" y="225" text-anchor="middle" font-size="15" fill="#ad3a1d">Red B · black C</text>
+<g transform="translate(380 105) scale(1)">
+<path d="M0 -50V-34L-40 -11M-40 11L0 34V50M-40 0H-90" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-40 -25V25" fill="none" stroke="#183750" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(-34 14) rotate(210)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+</g>
+<text x="336" y="20" text-anchor="middle" font-size="15" fill="#195f9f">PNP</text>
+<text x="278" y="110" text-anchor="middle" font-size="15" fill="#183750">B</text>
+<text x="380" y="47" text-anchor="middle" font-size="15" fill="#183750">C</text>
+<text x="380" y="176" text-anchor="middle" font-size="15" fill="#183750">E</text>
+<text x="345" y="203" text-anchor="middle" font-size="15" fill="#ad3a1d">Black B · red E</text>
+<text x="345" y="225" text-anchor="middle" font-size="15" fill="#ad3a1d">Black B · red C</text>
+<text x="557" y="80" text-anchor="middle" font-size="15" fill="#183750">Diode mode</text>
+<text x="557" y="104" text-anchor="middle" font-size="15" fill="#183750">Loose part only</text>
+<text x="557" y="128" text-anchor="middle" font-size="15" fill="#183750">Reverse each pair</text>
+</svg>
+<figcaption>Figure 5.6 — BJT junction checks. Forward pairs shown for a loose device. Reverse both probes for each test. Leave the base open for C–E checks.</figcaption>
+</figure>
+<table id="junctions"><thead><tr><th>Disconnected device</th><th>Forward checks</th><th>Reverse checks</th></tr></thead><tbody><tr><td>Ordinary NPN</td><td>Red B, black E or C: commonly 0.5–0.8 V</td><td>Black B, red E or C: normally OL</td></tr><tr><td>Ordinary PNP</td><td>Black B, red E or C: commonly 0.5–0.8 V</td><td>Red B, black E or C: normally OL</td></tr></tbody></table>
+<p>C–E generally shows OL in both directions with base open for a standard simple BJT in this test. Integrated resistors, protection structures and special transistor types can differ.</p>
+<p><strong>Interpretation:</strong> Very low readings both ways can suggest a short; OL in both directions of an expected junction may suggest an open, wrong pins or poor probe contact. In-circuit parallel components can distort a reading. Junction tests alone cannot prove gain, switching capability or reliability at operating current. Compare with datasheet, a known-good part or an approved out-of-circuit check. The lab uses loose components, not desoldering or energized boards.</p>
+</section>
+<section class="lesson" id="s-5-5" data-index="4" data-minutes="30"><div class="section-meta">SECTION 5.5 · 30 MIN</div><h2>MOSFETs, gate drive and threshold voltage</h2>
+<p class="context"><strong>Equipment question:</strong> A fan driver uses a three-pin power MOSFET. The controller supplies 3.3 V, but the MOSFET becomes hot. Why?</p>
+<p>A MOSFET (metal-oxide-semiconductor field-effect transistor) uses gate-to-source voltage to control the channel between drain and source. Its terminals are gate (G), drain (D) and source (S).</p>
+<p>The enhancement-mode devices considered here are normally OFF at zero gate-to-source voltage. N-channel devices use positive V<sub>GS</sub> to turn on, while P-channel devices use negative V<sub>GS</sub>. The gate is insulated and ideally draws very little steady DC current. During switching, however, its charge must be supplied and removed. An inadequate driver can cause delayed transitions, unwanted turn-on or excess heating.</p>
+<div class="equation">V<sub>GS</sub>=V<sub>G</sub> − V<sub>S</sub></div>
+<p>Here V<sub>S</sub> denotes the MOSFET source-terminal voltage, not necessarily the supply voltage.</p>
+<p>Both node voltages use the same reference. V<sub>GS</sub> is not automatically the gate voltage relative to ground. A 5 V gate and a 4 V source mean V<sub>GS</sub>=1 V, not 5 V.</p>
+<figure id="fig-5-07" data-print-height="150">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.7 — MOSFET identification and current path.">
+<title>Figure 5.7 — MOSFET identification and current path.</title>
+<desc>Enhancement devices with insulated gates. Check pinout and thermal tab against the actual datasheet.</desc>
+<g transform="translate(150 105) scale(1)">
+<path d="M0 -50V-25H-34M0 50V25H-34M-34 0H0V25M-90 0H-45V-26M-45 0V26" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-34 -32v14M-34 -7v14M-34 18v14" fill="none" stroke="#183750" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(-30 0) rotate(180)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<circle cx="0" cy="25" r="4" fill="#183750"/>
+<path d="M0 -40H44V-25M44 25V40H0" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="-40" r="4" fill="#183750"/>
+<circle cx="0" cy="40" r="4" fill="#183750"/>
+<g transform="translate(44 0) scale(1)">
+<path d="M0 -25V-11M-12 -11H12M-12 11H12L0 -11ZM0 11V25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">K</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">A</text>
+</g>
+</g>
+<text x="106" y="20" text-anchor="middle" font-size="15" fill="#195f9f">N-channel</text>
+<text x="48" y="110" text-anchor="middle" font-size="15" fill="#183750">G</text>
+<text x="150" y="47" text-anchor="middle" font-size="15" fill="#183750">D</text>
+<text x="150" y="176" text-anchor="middle" font-size="15" fill="#183750">S</text>
+<g transform="translate(380 105) scale(1)">
+<path d="M0 -50V-25H-34M0 50V25H-34M-34 0H0V-25M-90 0H-45V-26M-45 0V26" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-34 -32v14M-34 -7v14M-34 18v14" fill="none" stroke="#183750" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(-5 0) rotate(0)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<circle cx="0" cy="-25" r="4" fill="#183750"/>
+<path d="M0 -40H44V-25M44 25V40H0" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="-40" r="4" fill="#183750"/>
+<circle cx="0" cy="40" r="4" fill="#183750"/>
+<g transform="translate(44 0) scale(1)">
+<path d="M0 -25V-11M-12 -11H12M-12 11H12L0 -11ZM0 11V25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">K</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">A</text>
+</g>
+</g>
+<text x="336" y="20" text-anchor="middle" font-size="15" fill="#195f9f">P-channel</text>
+<text x="278" y="110" text-anchor="middle" font-size="15" fill="#183750">G</text>
+<text x="380" y="47" text-anchor="middle" font-size="15" fill="#183750">S</text>
+<text x="380" y="176" text-anchor="middle" font-size="15" fill="#183750">D</text>
+<text x="556" y="70" text-anchor="middle" font-size="15" fill="#183750">Body diode A → K</text>
+<text x="556" y="98" text-anchor="middle" font-size="15" fill="#183750">N: S → D</text>
+<text x="556" y="125" text-anchor="middle" font-size="15" fill="#183750">P: D → S</text>
+<text x="556" y="153" text-anchor="middle" font-size="15" fill="#183750">Check tab and pins</text>
+</svg>
+<figcaption>Figure 5.7 — MOSFET identification and current path. Enhancement devices with insulated gates. Check pinout and thermal tab against the actual datasheet.</figcaption>
+</figure>
+<figure id="fig-5-08" data-print-height="234">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.8 — N-channel low-side LED switch.">
+<title>Figure 5.8 — N-channel low-side LED switch.</title>
+<desc>The pull-down follows the gate resistor. The LED cathode feeds the drain. Source and command share TP0.</desc>
+<g transform="translate(90 0) scale(1)">
+<g transform="translate(365 205) scale(1)">
+<path d="M0 -50V-25H-34M0 50V25H-34M-34 0H0V25M-90 0H-45V-26M-45 0V26" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-34 -32v14M-34 -7v14M-34 18v14" fill="none" stroke="#183750" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(-30 0) rotate(180)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<circle cx="0" cy="25" r="4" fill="#183750"/>
+</g>
+<path d="M365 155V120M365 255V282H34M34 205H121M161 205H275M215 205V224M215 264V282" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(141 205) scale(1)">
+<path d="M-20 -8h40v16h-40Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(215 244) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="215" cy="205" r="4" fill="#183750"/>
+<circle cx="215" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="132" r="4" fill="#183750"/>
+<circle cx="34" cy="205" r="4" fill="#183750"/>
+<circle cx="34" cy="282" r="4" fill="#183750"/>
+<text x="70" y="192" text-anchor="middle" font-size="15" fill="#183750">0 / 5 V</text>
+<text x="140" y="182" text-anchor="middle" font-size="15" fill="#183750">100 Ω</text>
+<text x="165" y="248" text-anchor="middle" font-size="15" fill="#183750">100 kΩ</text>
+<text x="66" y="302" text-anchor="middle" font-size="15" fill="#183750">TP0 · 0 V</text>
+<text x="58" y="225" text-anchor="middle" font-size="15" fill="#183750">TP1</text>
+<text x="239" y="190" text-anchor="middle" font-size="15" fill="#183750">TP2 · G</text>
+<text x="415" y="139" text-anchor="middle" font-size="15" fill="#183750">TP3 · D</text>
+<text x="384" y="262" text-anchor="middle" font-size="15" fill="#183750">S</text>
+<text x="300" y="28" text-anchor="middle" font-size="15" fill="#183750">+5 V DC</text>
+<circle cx="365" cy="24" r="4" fill="#183750"/>
+<path d="M365 24V32M365 72V76" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(365 52) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="416" y="58" text-anchor="middle" font-size="15" fill="#183750">330 Ω</text>
+<g transform="translate(365 101) scale(1)">
+<path d="M0 25V11M-12 11H12M-12 -11H12L0 11ZM0 -11V-25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">A</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">K</text>
+</g>
+<path d="M365 120V126M346 94l-19 -13M346 106l-19 -13" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(327 81) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<path transform="translate(327 93) rotate(215)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<text x="277" y="104" text-anchor="middle" font-size="15" fill="#183750">Red LED</text>
+</g>
+</svg>
+<figcaption>Figure 5.8 — N-channel low-side LED switch. The pull-down follows the gate resistor. The LED cathode feeds the drain. Source and command share TP0.</figcaption>
+</figure>
+<p>The pull-down defines the OFF state during startup or a disconnected command. The gate resistor controls the charging/discharging current and can reduce ringing; its proper value depends on the driver and switching conditions. Gate charge requires current during transitions; a controller may require a dedicated gate driver. MOSFET gates are ESD-sensitive.</p>
+<h3>Threshold is not the ON voltage</h3>
+<p>V<sub>GS(th)</sub> describes the onset of conduction at a small specified test current. It does <strong>not</strong> guarantee a low-resistance path for a load.</p>
+<p>For example, the Infineon IRLZ44N product page lists threshold range 1–2 V and maximum R<sub>DS(on)</sub> of 35 mΩ at 4.5 V gate drive, and 22 mΩ at 10 V gate drive. [R5] This establishes an example of the distinction: neither a 2 V threshold nor the "logic level" label guarantees its ON resistance at 3.3 V. The full datasheet conditions, gate maximum, operating temperature and circuit requirements matter.</p>
+<div class="demo" id="d2" data-web-only><div class="demo-label">PREDICT / TEST · D2</div><h3>Is the gate drive sufficient?</h3><p>Will 5 V at the gate always turn the switch on? Compare source potentials.</p><label>Gate / source (V)<select id="gate"><option>0 / 0</option><option>2 / 0</option><option>3.3 / 0</option><option>5 / 0</option><option>5 / 4</option><option>10 / 0</option></select></label><output class="readout" aria-live="polite"></output></div>
+<h3>D2 · Is the gate drive sufficient?</h3>
+<p>At zero gate-to-source voltage expect OFF for normal polarity. At 1 or 2 V low resistance is not assured. Check the actual gate maximum and temperature conditions.</p>
+<p>Check your prediction: (5,4) → 1 V threshold region; (3.3,0) → 3.3 V no cited ON-resistance guarantee; (5,0) → 5 V, relevant 4.5 V rating; (10,0) → 10 V, relevant 10 V rating. This does not endorse 10 V logic.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> With the instructor-approved 5 V circuit, measure G-to-S and D-to-S directly using the correct polarity. A suitable gate drive and low D-to-S voltage are encouraging; check load current too. A high drain voltage under ON command may indicate deficient gate drive, open switch/path, wrong pinout or reference error. Do not conclude solely from a gate-to-ground reading.</p>
+</section>
+<section class="lesson" id="s-5-6" data-index="5" data-minutes="25"><div class="section-meta">SECTION 5.6 · 25 MIN</div><h2>Low-side and high-side switching</h2>
+<p class="context"><strong>Equipment question:</strong> Two controller outputs switch the same type of DC load, but one switches the ground return and the other switches the positive feed. Why?</p>
+<p>A low-side switch connects or disconnects the load's return to the supply. A high-side switch controls its positive feed while preserving a fixed return. In either case, a complete circuit is required. Choose based on equipment topology, load wiring, grounding, control interface, fault behaviour and isolation requirements.</p>
+<figure id="fig-5-09" data-print-height="203">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 278" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.9 — Low-side versus high-side switching.">
+<title>Figure 5.9 — Low-side versus high-side switching.</title>
+<desc>ON current flows downward. Pull the P gate to its source for OFF. Use a rated interface, never assume a 3.3 V output can drive this node.</desc>
+<g transform="translate(0 0) scale(1)">
+<text x="170" y="22" text-anchor="middle" font-size="15" fill="#195f9f">Low side · N</text>
+<text x="210" y="44" text-anchor="middle" font-size="15" fill="#183750">+5 V</text>
+<text x="210" y="262" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<g transform="translate(210 185) scale(1)">
+<path d="M0 -50V-25H-34M0 50V25H-34M-34 0H0V25M-90 0H-45V-26M-45 0V26" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-34 -32v14M-34 -7v14M-34 18v14" fill="none" stroke="#183750" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(-30 0) rotate(180)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<circle cx="0" cy="25" r="4" fill="#183750"/>
+<path d="M0 -40H44V-25M44 25V40H0" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="-40" r="4" fill="#183750"/>
+<circle cx="0" cy="40" r="4" fill="#183750"/>
+<g transform="translate(44 0) scale(1)">
+<path d="M0 -25V-11M-12 -11H12M-12 11H12L0 -11ZM0 11V25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">K</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">A</text>
+</g>
+</g>
+<g transform="translate(210 87) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M210 50V67M210 107V135M210 235V245H82V232M82 192V185H120M82 185H22" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(82 212) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="82" cy="185" r="4" fill="#183750"/>
+<circle cx="210" cy="245" r="4" fill="#183750"/>
+<text x="165" y="92" text-anchor="middle" font-size="15" fill="#183750">1 kΩ</text>
+<text x="67" y="169" text-anchor="middle" font-size="15" fill="#183750">Rated drive</text>
+<text x="79" y="111" text-anchor="middle" font-size="15" fill="#183750">VGS = 5 V</text>
+<text x="310" y="210" text-anchor="middle" font-size="15" fill="#08745b">ON</text>
+<path d="M300 108V180" fill="none" stroke="#08745b" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(300 180) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+</g>
+<g transform="translate(340 0) scale(1)">
+<text x="170" y="22" text-anchor="middle" font-size="15" fill="#195f9f">High side · P</text>
+<text x="210" y="44" text-anchor="middle" font-size="15" fill="#183750">+5 V</text>
+<text x="210" y="262" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<g transform="translate(210 100) scale(1)">
+<path d="M0 -50V-25H-34M0 50V25H-34M-34 0H0V-25M-90 0H-45V-26M-45 0V26" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-34 -32v14M-34 -7v14M-34 18v14" fill="none" stroke="#183750" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(-5 0) rotate(0)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<circle cx="0" cy="-25" r="4" fill="#183750"/>
+<path d="M0 -40H44V-25M44 25V40H0" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="-40" r="4" fill="#183750"/>
+<circle cx="0" cy="40" r="4" fill="#183750"/>
+<g transform="translate(44 0) scale(1)">
+<path d="M0 -25V-11M-12 -11H12M-12 11H12L0 -11ZM0 11V25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">K</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">A</text>
+</g>
+</g>
+<g transform="translate(210 191) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M210 50V50M210 150V171M210 211V245M210 50H82V58M82 98V100H120M82 100H22" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(82 78) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="82" cy="100" r="4" fill="#183750"/>
+<circle cx="210" cy="50" r="4" fill="#183750"/>
+<text x="165" y="197" text-anchor="middle" font-size="15" fill="#183750">1 kΩ</text>
+<text x="67" y="126" text-anchor="middle" font-size="15" fill="#183750">Rated drive</text>
+<text x="79" y="147" text-anchor="middle" font-size="15" fill="#183750">VGS = −5 V</text>
+<text x="310" y="210" text-anchor="middle" font-size="15" fill="#08745b">ON</text>
+<path d="M300 108V180" fill="none" stroke="#08745b" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(300 180) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+</g>
+</svg>
+<figcaption>Figure 5.9 — Low-side versus high-side switching. ON current flows downward. Pull the P gate to its source for OFF. Use a rated interface, never assume a 3.3 V output can drive this node.</figcaption>
+</figure>
+<table id="nodes"><thead><tr><th>Arrangement (ideal switch, intact resistive load)</th><th>OFF switched node relative to 0 V</th><th>ON switched node</th><th>ON load voltage</th></tr></thead><tbody><tr><td>5 V low-side N-channel</td><td>5 V</td><td>Near 0 V</td><td>Near 5 V</td></tr><tr><td>5 V high-side P-channel</td><td>0 V</td><td>Near 5 V</td><td>Near 5 V</td></tr></tbody></table>
+<p>These expectations assume the load is connected, the supply is present, and no other paths or external drives exist. They do not apply to a floating node.</p>
+<p class="worked"><strong>Worked example 5.4:</strong> On the low-side resistor circuit, the top of the load is 5 V and the switched node is 0.1 V. Load voltage is 5 − 0.1=4.9 V. If the switched node becomes 4.9 V, the load gets only 0.1 V. Both load terminals may appear "live" relative to ground even while almost no load voltage exists.</p>
+<p>On a high-side P-channel switch whose source is at +5 V, gate at +5 V yields V<sub>GS</sub>=0 V (OFF). Gate at 0 V yields V<sub>GS</sub>=−5 V, which can turn it on if that device is specified for the drive. A 3.3 V GPIO connected directly to a 5 V high-side gate may not reliably turn it off and may be overstressed. Use a suitable level-shifted drive rather than assuming compatibility. A high-side N-channel device often requires a gate driver capable of raising the gate above the moving source.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> Identify the actual topology and measure across the load, rather than assuming ON always corresponds to a high output voltage. A circuit that switches the return can still leave the load connected to the positive rail when OFF. OFF is not verified electrical isolation.</p>
+</section>
+<section class="lesson" id="s-5-7" data-index="6" data-minutes="25"><div class="section-meta">SECTION 5.7 · 25 MIN</div><h2>Device selection, power loss and heating</h2>
+<p class="context"><strong>Equipment question:</strong> Why does replacing a power MOSFET with another having the same package and a larger advertised current rating sometimes make a board fail again?</p>
+<p>Choose a device using the actual load and drive conditions, not just the largest headline rating.</p>
+<table id="selection"><thead><tr><th>Check</th><th>BJT</th><th>MOSFET</th></tr></thead><tbody><tr><td>Control</td><td>Base current and source/sink capability</td><td>Guaranteed gate drive, charge, voltage limit</td></tr><tr><td>Current</td><td>Collector current, saturation conditions</td><td>Drain current at actual temperature and thermal path</td></tr><tr><td>Voltage</td><td>Collector-emitter rating, transients</td><td>Drain-source rating, transient/clamp conditions</td></tr><tr><td>ON loss</td><td>Approximately V<sub>CE(sat)</sub>I<sub>C</sub> plus base-path power</td><td>Approximately I<sub>D</sub>²R<sub>DS(on)</sub> when fully enhanced</td></tr><tr><td>Thermal/mechanical</td><td>Package, dissipation, pinout and safe operating area</td><td>Same; also tab, gate sensitivity and switching conditions</td></tr></tbody></table>
+<p>Use absolute maximum ratings as limits, not design targets. MOSFET ratings often depend on cooling conditions and test temperature. Resistance usually increases with junction temperature; gate charge and switching frequency influence switching loss. Load inrush/stall, fault energy and protection matter. A small device advertised for many amperes is not necessarily safe at that current on the installed PCB. Refer to datasheet and the actual thermal design. [R4–R6]</p>
+<p>Essential estimates for steady fully-ON DC cases:</p>
+<div class="equation">P<sub>BJT,CE</sub> ≈  V<sub>CE(sat)</sub>I<sub>C</sub></div>
+<div class="equation">V<sub>DS(on)</sub> ≈  I<sub>D</sub> R<sub>DS(on)</sub></div>
+<div class="equation">P<sub>MOS,cond</sub> ≈  I<sub>D</sub>² R<sub>DS(on)</sub></div>
+<p>P in W, I in A, V in V, R in Ω. These expressions estimate conduction loss, not heat sink temperature or total switching loss. BJT input power, gate-driver load, transition loss and thermal effects are additional. MOSFET channel resistance formula is not valid in partial conduction.</p>
+<p class="worked"><strong>Worked example 5.5 — Why the switch gets hot.</strong> Consider a hypothetical 2 A DC load that could be driven by either a properly rated power BJT with 0.5 V ON drop or a properly enhanced MOSFET with 50 mΩ ON resistance:</p>
+<p>• BJT collector-path loss: 0.5 × 2=1 W.</p>
+<p>• MOSFET drop: 2 × 0.050=0.10 V.</p>
+<p>• MOSFET conduction loss: 2² × 0.050=0.20 W.</p>
+<p>• If the effective ON resistance at a different operating condition were 200 mΩ, the MOSFET conduction loss would rise to 0.80 W. Do not infer that resistance from its threshold voltage.</p>
+<p>These are arithmetic comparisons of hypothetical appropriate power devices, not a recommendation to use the small 2N3904 at 2 A or to build a high-current test.</p>
+<figure id="fig-5-10" data-print-height="153">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.10 — Switch loss and gate drive.">
+<title>Figure 5.10 — Switch loss and gate drive.</title>
+<desc>Transition overlap adds loss. These sketches do not predict temperature.</desc>
+<text x="83" y="64" text-anchor="middle" font-size="15" fill="#183750">BJT · 0.5 V</text>
+<path d="M160 59h118.0" fill="none" stroke="#195f9f" stroke-width="15" stroke-linejoin="round"/>
+<text x="312" y="64" text-anchor="middle" font-size="15" fill="#183750">1.0 W</text>
+<text x="83" y="106" text-anchor="middle" font-size="15" fill="#183750">MOS · 50 mΩ</text>
+<path d="M160 101h23.6" fill="none" stroke="#195f9f" stroke-width="15" stroke-linejoin="round"/>
+<text x="312" y="106" text-anchor="middle" font-size="15" fill="#183750">0.2 W</text>
+<text x="83" y="148" text-anchor="middle" font-size="15" fill="#183750">MOS · 200 mΩ</text>
+<path d="M160 143h94.4" fill="none" stroke="#195f9f" stroke-width="15" stroke-linejoin="round"/>
+<text x="312" y="148" text-anchor="middle" font-size="15" fill="#183750">0.8 W</text>
+<text x="163" y="25" text-anchor="middle" font-size="15" fill="#183750">Conduction loss at 2 A</text>
+<text x="501" y="25" text-anchor="middle" font-size="15" fill="#183750">Gate voltage</text>
+<path d="M360 86H405L447 46H545L587 86H652" fill="none" stroke="#195f9f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M360 118H405L447 158H545L587 118H652" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<text x="505" y="110" text-anchor="middle" font-size="15" fill="#183750">Drain voltage</text>
+<text x="499" y="192" text-anchor="middle" font-size="15" fill="#183750">Finite transitions · time →</text>
+</svg>
+<figcaption>Figure 5.10 — Switch loss and gate drive. Transition overlap adds loss. These sketches do not predict temperature.</figcaption>
+</figure>
+<div class="demo" id="d3" data-web-only><div class="demo-label">PREDICT / TEST · D3</div><h3>Heating comparison</h3><p>Which path loses more power? Assume a fixed 0.5 V BJT drop. No safe-current or temperature verdict.</p><label>Current (A)<select id="amps"><option>2</option><option>0</option><option>0.5</option><option>1</option><option>3</option></select></label><label>ON resistance (mΩ)<select id="ohms"><option>50</option><option>25</option><option>100</option><option>200</option></select></label><p>Conduction loss · common scale 0–2 W</p>BJT<meter min="0" max="2" aria-label="BJT watts"></meter>MOSFET<meter min="0" max="2" aria-label="MOSFET watts"></meter><output class="readout" aria-live="polite"></output></div>
+<h3>D3 · Heating comparison</h3>
+<p>Assume a fixed BJT drop of 0.5 V. 2 A / 50 mΩ → 1.0 W versus 0.2 W, drop 0.10 V; 2 A / 200 mΩ → 1.0 W versus 0.8 W, drop 0.40 V; 0 A → 0 losses. Maximum preset 3 A / 200 mΩ → 1.5 W versus 1.8 W, drop 0.60 V. MOSFET is not always lower-loss.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> Excess heat may come from high load current, unsuitable gate voltage, slow switching, a poor thermal connection or a damaged device. Do not touch a suspected hot board. Switch off, isolate, examine ratings/connections, then use approved measurements. The lab deliberately excludes hot or overloaded circuits.</p>
+</section>
+<section class="lesson" id="s-5-8" data-index="7" data-minutes="30"><div class="section-meta">SECTION 5.8 · 30 MIN</div><h2>Inductive loads, relay drivers and PWM</h2>
+<p class="context"><strong>Equipment question:</strong> The controller switches a relay correctly several times, then the output transistor fails. Or a fan slows when a PWM command changes. What is different about these loads?</p>
+<p>A relay coil, solenoid and brushed motor winding store energy in their magnetic field. When coil current is interrupted, the inductance opposes the rapid change and can produce a damaging voltage transient. Chapter 4 introduced flyback protection; here we place it in the actual driver circuit. [R1, R2, R7]</p>
+<figure id="fig-5-11" data-print-height="248">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.11 — Protected DC relay driver (schematic and paths).">
+<title>Figure 5.11 — Protected DC relay driver (schematic and paths).</title>
+<desc>Study only. Green ON path goes through the switch. Orange OFF current circulates down the coil and up through the diode.</desc>
+<g transform="translate(53 0) scale(1)">
+<g transform="translate(365 205) scale(1)">
+<path d="M0 -50V-25H-34M0 50V25H-34M-34 0H0V25M-90 0H-45V-26M-45 0V26" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-34 -32v14M-34 -7v14M-34 18v14" fill="none" stroke="#183750" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(-30 0) rotate(180)" d="M0 0L-13 -6V6Z" fill="#183750"/>
+<circle cx="0" cy="25" r="4" fill="#183750"/>
+</g>
+<path d="M365 155V120M365 255V282H34M34 205H121M161 205H275M215 205V224M215 264V282" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(141 205) scale(1)">
+<path d="M-20 -8h40v16h-40Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(215 244) scale(1)">
+<path d="M-8 -20h16v40h-16Z" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<circle cx="215" cy="205" r="4" fill="#183750"/>
+<circle cx="215" cy="282" r="4" fill="#183750"/>
+<circle cx="365" cy="132" r="4" fill="#183750"/>
+<circle cx="34" cy="205" r="4" fill="#183750"/>
+<circle cx="34" cy="282" r="4" fill="#183750"/>
+<text x="70" y="192" text-anchor="middle" font-size="15" fill="#183750">0 / 5 V</text>
+<text x="140" y="182" text-anchor="middle" font-size="15" fill="#183750">100 Ω</text>
+<text x="165" y="248" text-anchor="middle" font-size="15" fill="#183750">100 kΩ</text>
+<text x="66" y="302" text-anchor="middle" font-size="15" fill="#183750">TP0 · 0 V</text>
+<text x="58" y="225" text-anchor="middle" font-size="15" fill="#183750">TP1</text>
+<text x="239" y="190" text-anchor="middle" font-size="15" fill="#183750">TP2 · G</text>
+<text x="415" y="154" text-anchor="middle" font-size="15" fill="#183750">TP3 · D</text>
+<text x="384" y="262" text-anchor="middle" font-size="15" fill="#183750">S</text>
+<text x="300" y="28" text-anchor="middle" font-size="15" fill="#183750">+5 V DC</text>
+<circle cx="365" cy="24" r="4" fill="#183750"/>
+<path d="M365 24V40q-22 10 0 20q-22 10 0 20q-22 10 0 20q-22 10 0 20M365 24H475V48M475 98V132H365" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(475 73) scale(1)">
+<path d="M0 -25V-11M-12 -11H12M-12 11H12L0 -11ZM0 11V25" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="-6" text-anchor="middle" font-size="15" fill="#183750">K</text>
+<text x="24" y="16" text-anchor="middle" font-size="15" fill="#183750">A</text>
+</g>
+<text x="290" y="83" text-anchor="middle" font-size="15" fill="#183750">100 Ω coil</text>
+<path d="M45 80H78L125 58M130 80H165" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="78" cy="80" r="4" fill="#183750"/>
+<circle cx="130" cy="80" r="4" fill="#183750"/>
+<text x="105" y="109" text-anchor="middle" font-size="15" fill="#183750">Contacts open</text>
+<text x="105" y="129" text-anchor="middle" font-size="15" fill="#183750">Not connected</text>
+</g>
+<path d="M395 49V109M451 171V264" fill="none" stroke="#08745b" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(395 109) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<path transform="translate(451 264) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<text x="482" y="194" text-anchor="middle" font-size="15" fill="#08745b">ON</text>
+<path d="M445 34V120H507V34H445" fill="none" stroke="#ad3a1d" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(445 94) rotate(90)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<path transform="translate(507 55) rotate(-90)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<text x="602" y="66" text-anchor="middle" font-size="15" fill="#ad3a1d">OFF loop</text>
+<text x="340" y="328" text-anchor="middle" font-size="15" fill="#183750">ON: supply → coil → switch     |     OFF: coil → diode → coil</text>
+</svg>
+<figcaption>Figure 5.11 — Protected DC relay driver (schematic and paths). Study only. Green ON path goes through the switch. Orange OFF current circulates down the coil and up through the diode.</figcaption>
+</figure>
+<p>The diode across the coil is normally reverse-biased. At switch-off it can conduct coil current and clamp the drain node approximately one forward-diode drop above the supply in this low-side circuit, reducing switch voltage stress. Coil current decays rather than stopping instantly. Clamp choice affects release time and must meet current, pulse, voltage and repetitive-energy requirements. Never deliberately remove or reverse the diode while the coil is energized.</p>
+<p class="worked"><strong>Worked example 5.6:</strong> An illustrative 5 V coil with 100 Ω DC resistance draws about 5/100=0.05 A (50 mA) once settled, neglecting switch drop and temperature. With a 0.7 V diode clamp assumption the switch node during early freewheel is approximately 5.7 V relative to 0 V. Real transient shape depends on inductance, diode dynamics, wiring and supply. This relay is a conceptual example, not a prescribed classroom component.</p>
+<div class="demo" id="d4" data-web-only><div class="demo-label">PREDICT / TEST · D4</div><h3>Follow the coil current</h3><p>Trace Figure 5.11 before changing state. Simulation only.</p><label>Coil state<select id="coil"><option>Settled ON</option><option>Protected turn-off</option><option>Settled OFF</option><option>Hypothetical risk · no clamp</option></select></label><p id="route" aria-hidden="true"></p><output class="readout" aria-live="polite"></output></div>
+<h3>D4 · Follow the coil current</h3>
+<table><thead><tr><th>ON · 50 mA</th><th>Protected transition</th></tr></thead><tbody><tr><td>+5 V → coil → D → S → 0 V. Diode blocks.</td><td>Coil top → winding → drain → A → K → coil top. Drain initially ≈ 5.7 V. Current decays before mechanical release.</td></tr></tbody></table><p>Steady OFF gives approximately 0 mA and 5 V at the drain through the intact coil. Without a clamp, a potentially damaging transient is possible. Its magnitude is unknown. Never test this fault.</p>
+<h3>PWM — controlling average applied voltage</h3>
+<p>Pulse-width modulation switches a load rapidly rather than holding the transistor at a partly conducting condition. The ratio of ON time to period is duty cycle:</p>
+<div class="equation">D=(t<sub>on</sub>) / T,   D<sub>%</sub>=100D,   f=(1) / T</div>
+<p>For an ideal two-level load voltage of 0 and V<sub>S</sub> (e.g. an ideal switch driving a resistive load):</p>
+<div class="equation">V<sub>avg</sub>=D V<sub>S</sub></div>
+<p>T and t<sub>on</sub> in seconds, f in Hz; 0 ≤  D ≤ 1 and T&gt;0. Do not use average voltage alone for RMS heating, motor speed or current. A brushed motor has inductance, back EMF, friction and load torque, and its freewheel interval may not be exactly 0 V. Fan electronics may require a separate specified PWM control input; some fans do not accept supply chopping. Check the device documentation.</p>
+<figure id="fig-5-12" data-print-height="184">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.12 — Duty cycle and load voltage.">
+<title>Figure 5.12 — Duty cycle and load voltage.</title>
+<desc>Ideal load voltage for one period at 1 kHz. Left labels show duty and average voltage.</desc>
+<text x="81" y="49" text-anchor="middle" font-size="15" fill="#183750">25% · 1.25 V</text>
+<text x="163" y="26" text-anchor="middle" font-size="15" fill="#183750">5 V</text>
+<text x="163" y="62" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<path d="M190 58v-37h100v37H590" fill="none" stroke="#195f9f" stroke-width="3" stroke-linejoin="round"/>
+<text x="81" y="125" text-anchor="middle" font-size="15" fill="#183750">50% · 2.5 V</text>
+<text x="163" y="102" text-anchor="middle" font-size="15" fill="#183750">5 V</text>
+<text x="163" y="138" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<path d="M190 134v-37h200v37H590" fill="none" stroke="#195f9f" stroke-width="3" stroke-linejoin="round"/>
+<text x="81" y="201" text-anchor="middle" font-size="15" fill="#183750">75% · 3.75 V</text>
+<text x="163" y="178" text-anchor="middle" font-size="15" fill="#183750">5 V</text>
+<text x="163" y="214" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<path d="M190 210v-37h300v37H590" fill="none" stroke="#195f9f" stroke-width="3" stroke-linejoin="round"/>
+<text x="190" y="238" text-anchor="middle" font-size="15" fill="#183750">0</text>
+<text x="390" y="238" text-anchor="middle" font-size="15" fill="#183750">0.5 ms</text>
+<text x="590" y="238" text-anchor="middle" font-size="15" fill="#183750">1 ms</text>
+</svg>
+<figcaption>Figure 5.12 — Duty cycle and load voltage. Ideal load voltage for one period at 1 kHz. Left labels show duty and average voltage.</figcaption>
+</figure>
+<p class="worked"><strong>Worked example 5.7:</strong> At 1 kHz, period is 1 ms. ON for 0.30 ms gives 30% duty. For the ideal 5 V waveform, average is 0.30 × 5=1.5 V. The peak remains 5 V; the load is not continuously supplied at 1.5 V.</p>
+<div class="demo" id="d5" data-web-only><div class="demo-label">PREDICT / TEST · D5</div><h3>PWM prediction</h3><p>Predict the average before moving the slider. A resistive model cannot predict RPM.</p><label>Frequency (Hz)<select id="hz"><option>1000</option><option>500</option><option>2000</option></select></label><label>Duty (%)<input id="duty" type="range" min="0" max="100" step="1" value="25"></label>
+<svg role="img" aria-label="Ideal load voltage over two periods" viewBox="0 0 490 152"><path d="M54 12V114H458M54 24H454M254 24V114" stroke="#7794ac" fill="none"/><path id="wave" fill="none" stroke="#75f4c2" stroke-width="4"/><g fill="white" font-size="16" text-anchor="middle"><text x="22" y="30">5 V</text><text x="22" y="117">0 V</text><text x="54" y="140">0</text><text id="mid" x="254" y="140"></text><text id="end" x="439" y="140"></text></g></svg><output class="readout" aria-live="polite"></output></div>
+<h3>D5 · PWM prediction</h3>
+<p>Two examples: 25% / 1 kHz → 1 ms period, 0.25 ms ON, 1.25 V average; 75% / 2 kHz → 0.5 ms period, 0.375 ms ON, 3.75 V average; 0% and 100% → 0 and 5 V average. Changing frequency at fixed duty changes period/ON time, not ideal average.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> A relay not releasing may indicate a retained command, a failed switch, a mechanical problem or slow demagnetization. A DMM average reading on PWM does not establish pulse amplitude or duty cycle by itself. In a field system follow its service procedure; use simulated waveforms here and only suitable instruments on an approved isolated trainer.</p>
+</section>
+<section class="lesson" id="s-5-9" data-index="8" data-minutes="15"><div class="section-meta">SECTION 5.9 · 15 MIN</div><h2>Motor direction and H-bridge concept</h2>
+<p class="context"><strong>Equipment question:</strong> How can a DC actuator reverse direction without someone manually swapping its connections?</p>
+<p>A full H-bridge uses two switches on each side of a load. One diagonal pair establishes one current direction; the opposite diagonal establishes the other. The driver must prevent upper and lower switches in the same leg from being ON together. This avoids shoot-through (a short path between supply rails). Gate-drive timing, motor current, recirculation and fault protection are essential in actual designs.</p>
+<figure id="fig-5-13" data-print-height="206">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 282" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.13 — H-bridge functional switch map.">
+<title>Figure 5.13 — H-bridge functional switch map.</title>
+<desc>Command concept only. Protection and recirculation paths omitted. Never build this bridge in the lab.</desc>
+<g transform="translate(15 0) scale(1)">
+<path d="M60 50H260M60 216H260M60 133H132M188 133H260" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="133" r="28" fill="#183750"/>
+<circle cx="160" cy="133" r="26" fill="white"/>
+<text x="160" y="139" text-anchor="middle" font-size="15" fill="#183750">M</text>
+<text x="160" y="39" text-anchor="middle" font-size="15" fill="#183750">+V</text>
+<text x="160" y="237" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<text x="79" y="126" text-anchor="middle" font-size="15" fill="#183750">A</text>
+<text x="241" y="126" text-anchor="middle" font-size="15" fill="#183750">B</text>
+<g transform="translate(60 50) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62V21" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q1</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<g transform="translate(60 133) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62L22 26" fill="none" stroke="#183750" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q2</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<g transform="translate(260 50) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62L22 26" fill="none" stroke="#183750" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q3</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<g transform="translate(260 133) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62V21" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q4</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<text x="160" y="16" text-anchor="middle" font-size="15" fill="#195f9f">Q1 + Q4 · A → B</text>
+</g>
+<g transform="translate(345 0) scale(1)">
+<path d="M60 50H260M60 216H260M60 133H132M188 133H260" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="133" r="28" fill="#183750"/>
+<circle cx="160" cy="133" r="26" fill="white"/>
+<text x="160" y="139" text-anchor="middle" font-size="15" fill="#183750">M</text>
+<text x="160" y="39" text-anchor="middle" font-size="15" fill="#183750">+V</text>
+<text x="160" y="237" text-anchor="middle" font-size="15" fill="#183750">0 V</text>
+<text x="79" y="126" text-anchor="middle" font-size="15" fill="#183750">A</text>
+<text x="241" y="126" text-anchor="middle" font-size="15" fill="#183750">B</text>
+<g transform="translate(60 50) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62L22 26" fill="none" stroke="#183750" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q1</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<g transform="translate(60 133) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62V21" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q2</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<g transform="translate(260 50) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62V21" fill="none" stroke="#08745b" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q3</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<g transform="translate(260 133) scale(1)">
+<path d="M0 0V21M0 62V83" fill="none" stroke="#183750" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="21" r="4" fill="#183750"/>
+<circle cx="0" cy="62" r="4" fill="#183750"/>
+<path d="M0 62L22 26" fill="none" stroke="#183750" stroke-width="3" stroke-linejoin="round"/>
+<text x="-23" y="48" text-anchor="middle" font-size="15" fill="#183750">Q4</text>
+<circle cx="0" cy="83" r="4" fill="#183750"/>
+</g>
+<text x="160" y="16" text-anchor="middle" font-size="15" fill="#195f9f">Q3 + Q2 · B → A</text>
+</g>
+<text x="340" y="268" text-anchor="middle" font-size="15" fill="#ad3a1d">Not allowed: Q1 + Q2 or Q3 + Q4 · same-leg short circuit</text>
+</svg>
+<figcaption>Figure 5.13 — H-bridge functional switch map. Command concept only. Protection and recirculation paths omitted. Never build this bridge in the lab.</figcaption>
+</figure>
+<table id="bridge"><thead><tr><th>Command</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Intended action</th></tr></thead><tbody><tr><td>Forward</td><td>ON</td><td>OFF</td><td>OFF</td><td>ON</td><td>A positive relative to B</td></tr><tr><td>Reverse</td><td>OFF</td><td>ON</td><td>ON</td><td>OFF</td><td>B positive relative to A</td></tr><tr><td>Undriven</td><td>OFF</td><td>OFF</td><td>OFF</td><td>OFF</td><td>No active drive; actual current may recirculate</td></tr><tr><td>Invalid example</td><td>ON</td><td>ON</td><td>OFF</td><td>OFF</td><td>Same-leg conduction — forbidden</td></tr></tbody></table>
+<p>Changing direction requires a controlled transition, allowing for switch delays, current and motor behaviour. Do not connect a motor to a GPIO or assume polarity reversal is safe for brushless fans and other electronics. Integrated motor drivers commonly provide controlled switching and protection, but their actual capabilities must be verified.</p>
+<p class="boundary"><strong>Diagnostic check:</strong> Unexpected motion, mechanical obstruction or high current requires shutdown and isolation. Diagnose control direction, supply, driver and load from approved procedures or simulated readings; never defeat interlocks or force a stalled motor.</p>
+</section>
+<section class="lesson" id="s-5-10" data-index="9" data-minutes="20"><div class="section-meta">SECTION 5.10 · 20 MIN</div><h2>Troubleshooting switching circuits</h2>
+<p class="context"><strong>Equipment question:</strong> On a low-voltage output trainer, command says ON, supply is present, but the load does not operate. What should be measured next?</p>
+<p>Use a repeatable process that narrows the fault without immediately replacing Q1.</p>
+<figure id="fig-5-14" data-print-height="231">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" font-family="Arial, sans-serif" role="img" aria-label="Figure 5.14 — Diagnostic decision path (functional flowchart).">
+<title>Figure 5.14 — Diagnostic decision path (functional flowchart).</title>
+<desc>Compare supply, drive, switch drop and load. Isolate before checking continuity or changing connections.</desc>
+<text x="340" y="21" text-anchor="middle" font-size="15" fill="#183750">Identify ratings and points → isolate and inspect → instructor enables trainer</text>
+<path d="M16.0 40h294v36h-294Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="163" y="63" text-anchor="middle" font-size="15" fill="#183750">Supply and return correct?</text>
+<path d="M357.5 40h315v36h-315Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="515" y="63" text-anchor="middle" font-size="15" fill="#183750">Check source and protection</text>
+<path d="M310 58H357" fill="none" stroke="#ad3a1d" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(357 58) rotate(0)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<text x="331" y="52" text-anchor="middle" font-size="13" fill="#ad3a1d">No</text>
+<path d="M163 76v24" fill="none" stroke="#08745b" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(163 100) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<text x="189" y="94" text-anchor="middle" font-size="13" fill="#08745b">Yes</text>
+<path d="M16.0 100h294v36h-294Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="163" y="123" text-anchor="middle" font-size="15" fill="#183750">Drive correct vs E or S?</text>
+<path d="M357.5 100h315v36h-315Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="515" y="123" text-anchor="middle" font-size="15" fill="#183750">Check command and bias network</text>
+<path d="M310 118H357" fill="none" stroke="#ad3a1d" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(357 118) rotate(0)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<text x="331" y="112" text-anchor="middle" font-size="13" fill="#ad3a1d">No</text>
+<path d="M163 136v24" fill="none" stroke="#08745b" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(163 160) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<text x="189" y="154" text-anchor="middle" font-size="13" fill="#08745b">Yes</text>
+<path d="M16.0 160h294v36h-294Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="163" y="183" text-anchor="middle" font-size="15" fill="#183750">Switch drop as expected?</text>
+<path d="M357.5 160h315v36h-315Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="515" y="183" text-anchor="middle" font-size="15" fill="#183750">Check device and return path</text>
+<path d="M310 178H357" fill="none" stroke="#ad3a1d" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(357 178) rotate(0)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<text x="331" y="172" text-anchor="middle" font-size="13" fill="#ad3a1d">No</text>
+<path d="M163 196v24" fill="none" stroke="#08745b" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(163 220) rotate(90)" d="M0 0L-13 -6V6Z" fill="#08745b"/>
+<text x="189" y="214" text-anchor="middle" font-size="13" fill="#08745b">Yes</text>
+<path d="M16.0 220h294v36h-294Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="163" y="243" text-anchor="middle" font-size="15" fill="#183750">Load responds?</text>
+<path d="M357.5 220h315v36h-315Z" fill="none" stroke="#195f9f" stroke-width="2" stroke-linejoin="round"/>
+<text x="515" y="243" text-anchor="middle" font-size="15" fill="#183750">Check feed and load continuity</text>
+<path d="M310 238H357" fill="none" stroke="#ad3a1d" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(357 238) rotate(0)" d="M0 0L-13 -6V6Z" fill="#ad3a1d"/>
+<text x="331" y="232" text-anchor="middle" font-size="13" fill="#ad3a1d">No</text>
+<text x="340" y="280" text-anchor="middle" font-size="15" fill="#ad3a1d">Response confirmed? Record it. Unsafe or uncertain? Stop and isolate.</text>
+<text x="340" y="304" text-anchor="middle" font-size="15" fill="#183750">Isolate before any passive test, including continuity.</text>
+</svg>
+<figcaption>Figure 5.14 — Diagnostic decision path (functional flowchart). Compare supply, drive, switch drop and load. Isolate before checking continuity or changing connections.</figcaption>
+</figure>
+<p class="boundary">If a trainer is not approved, or there is abnormal heat, smell, current limiting, unexpected motion or damaged insulation, stop and isolate instead of continuing. Measurements on an actual appliance are a separate service task and may involve hazardous mains or stored energy; the chapter does not authorize that work.</p>
+<div class="demo" id="d6" data-web-only><div class="demo-label">PREDICT / TEST · D6</div><h3>Diagnose the output</h3><p>Interpret the reading before consulting the table. No fault injection or marks.</p><label>Supplied case<select id="cases" aria-describedby="reading"><option>A Normal ON</option><option>B Normal OFF</option><option>C Drive missing</option><option>D Path not switching</option><option>E Suspected stuck ON</option><option>F Supply problem</option><option>G Load path open</option><option>H Relay output fails</option></select></label><p id="reading"></p><label>Which action next?<select id="action"></select></label><button type="button" id="restart">Reset case</button><output class="readout" aria-live="polite"></output></div>
+<h3>Diagnostic signatures (provided data; not fault-injection tasks)</h3>
+<p>The following table assumes the <strong>5 V low-side circuit with a 1 kΩ resistive load</strong> unless stated otherwise. Unlike the LED example, the resistor gives an expected defined node even when the switch is open. Voltage readings are relative to TP0, with V<sub>DS</sub> measured D-to-S. Current inferred from the resistor voltage is valid only when the load resistance and connections are known.</p>
+<h3>D6 · Diagnose the output</h3><p>Cover the last column. Choose a safe check for each case, then compare your reasoning.</p>
+<table id="diagnoses"><thead><tr><th>Case</th><th>Observations</th><th>What this establishes / next check</th></tr></thead><tbody><tr><td>A Normal ON</td><td>Supply 5 V, G-to-S 5 V, drain 0.05 V, known intact 1 kΩ load</td><td>About 4.95 mA; control and power path consistent with ON. Verify load response.</td></tr><tr><td>B Normal OFF</td><td>Supply 5 V, G-to-S 0 V, drain 5 V, intact 1 kΩ</td><td>Approximately zero resistor drop; OFF consistent with no load current.</td></tr><tr><td>C Drive missing</td><td>Supply 5 V, ON requested, G-to-S 0 V, drain 5 V</td><td>Driver input not enabling conduction. Check control/reference, resistor and pull-down; don't condemn MOSFET yet.</td></tr><tr><td>D Path not switching</td><td>Supply 5 V, G-to-S 5 V, drain 5 V, current near 0</td><td>Switch is not completing path under this test. Isolate; verify return, pinout, device and connections.</td></tr><tr><td>E Suspected stuck ON</td><td>OFF requested, G-to-S 0 V, drain 0.05 V, intact resistor</td><td>Current still flows. Isolate; check for shorted D–S or parallel unwanted return.</td></tr><tr><td>F Supply problem</td><td>Command ON, supply measured 1 V instead of 5 V, limiting indicator ON</td><td>Supply collapsing/limiting; cause unknown. Shut down; investigate load rating, wiring and supply limit under supervision.</td></tr><tr><td>G Load path open</td><td>Supply 5 V, G-to-S 5 V, drain near 0 V, independently inferred/measured branch current near zero</td><td>Low switch voltage alone is insufficient; isolate and verify load/feed continuity. Model for an open-load case is not the intact 1 kΩ calculation.</td></tr><tr><td>H Relay output fails</td><td>Coil voltage present but relay doesn't click</td><td>Coil voltage alone doesn't prove coil current or mechanical action. Isolate, check coil rating/continuity and approved service information.</td></tr></tbody></table>
+<p><strong>Closing insight:</strong> the most useful measurement often compares two nodes (across the load or G-to-S) rather than a single voltage with no context. If input and power path are normal, investigate the actual load and feedback.</p>
+</section>
+<section class="lesson" id="s-5-11" data-index="10" data-minutes="40"><div class="section-meta">SECTION 5.11 · 40 MIN</div><h2>Supervised practical exercises</h2>
+<h3>Instructor approval and safety — read before starting</h3>
+<p class="boundary">Use only purpose-built <strong>isolated 5 V DC, current-limited training circuits</strong> under instructor supervision. Set and verify 30 mA supply current limit using the supply manual and approved setup before enabling output; don't short the breadboard to set a limit. The limit is a backup, not permission to create faults. Only one powered circuit at a time. The expected circuit current is below about 15 mA with the specified parts and a normal red LED. No actual refrigeration board, mains, high-power supply, motor, physical H-bridge or energized relay coil in this lab.</p>
+<p>Required parts: instructor-verified ordinary silicon NPN (e.g. onsemi 2N3904), enhancement N-channel MOSFET with specified ON resistance at a guaranteed gate drive of 4.5 V or less (IRLZ44N is an example subject to full datasheet check), red indicator LED rated at least 20 mA, 330 Ω, 3.9 kΩ, 100 Ω and two 100 kΩ resistors (at least 0.25 W; nominal 5% tolerance), 1 kΩ resistor for optional prebuilt resistive-load measurement, breadboard/fixture, insulated leads, 0/5 V switch signal derived from the same limited isolated supply, and a suitable DMM. Use separate mechanically secure rail/test points. The classroom instruments and component manufacturer/package have not been inspected. Instructor must verify full actual datasheets, pinouts, supply setpoint/tolerance and protection before use. If verification or suitable equipment is unavailable, use the printed/demo worksheet instead.</p>
+<p class="boundary">Before connecting or rewiring: turn output OFF, disconnect power, confirm the circuit is de-energized with the approved meter procedure, and allow/discharge stored energy safely under instructor procedure. Never use resistance/continuity/diode mode on powered circuits. Use V/Ω and COM jacks for voltage and diode checks. Inspect leads and meter, confirm correct function/range, and check the meter on an approved known reference. Keep both sources referenced to the same 0 V within the isolated trainer; do not use a random USB host or other external signal generator. Handle MOSFETs using approved ESD precautions with power disconnected. Instructor checks wiring, resistor values, LED polarity, transistor pins, supply and current limit before power enable. Stop and isolate immediately if current limiting activates unexpectedly, readings are abnormal, wiring warms, smell occurs or any setup is uncertain. No intentional short, reverse connection, hot part, missing diode test or destructive experiment.</p>
+<h3>Station A — Identify and check an isolated NPN (8 min)</h3>
+<p>1. On a loose, unpowered NPN, identify B/C/E using its actual datasheet.</p>
+<p>2. Select diode mode with leads correctly placed. Check the B–E and B–C junction in both directions as in Figure 5.6. Instructor verifies reference polarity.</p>
+<p>3. Record readings and compare with expected approximate silicon junction values. A different diode-mode test current or device may vary. Return meter to DC voltage mode before moving to powered station.</p>
+<p>4. Explain what the junction test cannot prove.</p>
+<h3>Station B — NPN control of an indicator (12 min)</h3>
+<p>Use Figure 5.3 (fixed 3.9 kΩ base resistor, 100 kΩ base pull-down, 330 Ω LED resistor). The command switch selects 0 V or +5 V; resistor limits the base current. Instructor verifies power-off connections.</p>
+<p>1. Predict the LED state for each command before energizing.</p>
+<p>2. Enable the approved supply, command LOW then HIGH. Use DC voltage mode to record supply, TP1, base-to-emitter, collector-to-emitter and voltage directly across 330 Ω (positive at supply side). Never move a meter lead into a current jack.</p>
+<p>3. Compute LED current from the resistor drop divided by its measured or nominal resistance. Compare ON current with the 8.5 mA nominal example, not a fixed pass threshold.</p>
+<p>4. Explain why the collector OFF reading on the LED circuit is not a precise theoretical 5 V. Instructor isolates supply at the end.</p>
+<h3>Station C — N-channel MOSFET control of an indicator (12 min)</h3>
+<p>Use Figure 5.8 (100 Ω series gate resistor, 100 kΩ pull-down, 330 Ω LED resistor). Verify actual part/datasheet and minimum assured gate drive. With power isolated, instructor approves the preassembled or rewired circuit before powering.</p>
+<p>1. Predict OFF and ON behaviour. Enable verified power and select LOW/HIGH commands.</p>
+<p>2. Measure G-to-S, D-to-S, and resistor voltage drop using DC voltage mode. Record the LED state. Calculate load current from the resistor drop.</p>
+<p>3. Interpret a near-zero ON D–S voltage; a typical meter may not resolve the small expected voltage. Do not attempt to determine milliohm resistance using an ordinary DMM from this setup.</p>
+<p>4. Contrast base drive with gate drive. Return command LOW and turn supply OFF; instructor verifies isolation.</p>
+<h3>Station D — Interpret driver faults and PWM (8 min)</h3>
+<p>No wiring alterations or fault injection. Use the provided readings in 5.10 (cases C, D, E, G) and printed D4/D5 states. Choose one next safe action for each case. Explain why a flyback diode is needed and identify the correct orientation on the diagram. Calculate average load voltage at 50% duty in the ideal 5 V pulse model (2.5 V). No relay/motor energization.</p>
+<h3>Printable lab worksheet</h3>
+<p>Name: ____________________  Date: ____________________  Instructor: ____________________</p>
+<p>Pre-check (instructor): actual part/pinout confirmed □   meter and leads checked □   isolated 5 V/30 mA limit confirmed □   wiring approved □   ESD procedure □</p>
+<table id="station-a"><thead><tr><th>Station A</th><th>Forward (V or OL)</th><th>Reverse (V or OL)</th><th>Interpretation</th></tr></thead><tbody><tr><td>B–E</td><td></td><td></td><td></td></tr><tr><td>B–C</td><td></td><td></td><td></td></tr></tbody></table>
+<table id="station-bc"><thead><tr><th>Stations B and C</th><th>NPN LOW</th><th>NPN HIGH</th><th>MOSFET LOW</th><th>MOSFET HIGH</th></tr></thead><tbody><tr><td>Actual supply (V)</td><td></td><td></td><td></td><td></td></tr><tr><td>Command (V)</td><td></td><td></td><td></td><td></td></tr><tr><td>B–E / G–S (V)</td><td></td><td></td><td></td><td></td></tr><tr><td>C–E / D–S (V)</td><td></td><td></td><td></td><td></td></tr><tr><td>330 Ω drop (V)</td><td></td><td></td><td></td><td></td></tr><tr><td>Inferred load current (mA)</td><td></td><td></td><td></td><td></td></tr><tr><td>LED observed</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p>Typical expected nominal patterns for instructor reference, not certification criteria: both OFF states have near-zero resistor voltage and load current and LED unlit. NPN HIGH: B–E around 0.6–0.9 V, C–E at a low voltage, with 0.2 V as the illustrative model value; the cited datasheet maximum applies only at its specified test conditions, LED visible. MOSFET HIGH: G–S near 5 V, D–S small (possibly below meter resolution), LED visible. With typical red LED forward voltage about 1.8–2.2 V, 5 V nominal supply and 330 Ω nominal, both ON cases are roughly 8–10 mA (actual supply/tolerance and device drops matter). Investigate unexpected readings with the instructor; do not force a numerical match. Worksheet-only learners may use the nominal example values as predictions, not fabricated measurements.</p>
+<table id="station-d"><thead><tr><th>Station D case</th><th>What the readings show</th><th>Next safe check</th></tr></thead><tbody><tr><td>C — drive missing</td><td></td><td></td></tr><tr><td>D — path not switching</td><td></td><td></td></tr><tr><td>E — suspected stuck ON</td><td></td><td></td></tr><tr><td>G — load path open</td><td></td><td></td></tr></tbody></table>
+<p>What does a successful diode-mode check fail to establish? __________________________________________</p>
+<p>Where does current flow just after protected relay turn-off? ______________________________________</p>
+<p>At 50% duty of an ideal 5 V pulse, average voltage = __________ V. Is this motor speed evidence? __________</p>
+<p>Shutdown verified by instructor: □  All leads and loose components removed safely: □</p>
+</section>
+<section class="lesson" id="assessment" data-index="11" data-minutes="20"><div class="section-meta">20 MIN</div><h2>Assessment and review</h2>
+<p>Choose one answer per question. Each correct response earns two marks. Unanswered questions earn zero.</p><form id="quiz"><fieldset data-answer="B"><legend>1. The controller's logic pin changes state but the load needs additional current. What supplies the load energy?</legend><label><input type="radio" name="q1" value="A"> A. The transistor creates power.</label><label><input type="radio" name="q1" value="B"> B. The load power supply, controlled by the transistor.</label><label><input type="radio" name="q1" value="C"> C. The sensor alone.</label><label><input type="radio" name="q1" value="D"> D. The gate resistor.</label><p hidden>Answer B. Load energy comes from its supply; the transistor controls the path.</p></fieldset>
+<fieldset data-answer="C"><legend>2. A simple NPN low-side switch with emitter at 0 V is commanded OFF. Which description fits cutoff?</legend><label><input type="radio" name="q2" value="A"> A. Large collector current flows continuously.</label><label><input type="radio" name="q2" value="B"> B. The collector is always at precisely 0 V.</label><label><input type="radio" name="q2" value="C"> C. Very little collector current flows.</label><label><input type="radio" name="q2" value="D"> D. Base and collector must be shorted.</label><p hidden>Answer C. Cutoff is a nearly non-conducting state; node voltage depends on circuit topology.</p></fieldset>
+<fieldset data-answer="A"><legend>3. A 5 V LED circuit with a 2 V LED drop, 0.2 V saturated switch drop and 330 Ω resistor is ON. Approximately how much load current flows?</legend><label><input type="radio" name="q3" value="A"> A. 8.5 mA</label><label><input type="radio" name="q3" value="B"> B. 15.2 mA</label><label><input type="radio" name="q3" value="C"> C. 0.85 mA</label><label><input type="radio" name="q3" value="D"> D. 85 mA</label><p hidden>Answer A. (5 − 2 − 0.2)/330 ≈ 8.5 mA.</p></fieldset>
+<fieldset data-answer="D"><legend>4. A properly driven NPN needs about 10 mA collector current. Its cited saturation test uses a forced ratio of 10. What approximate target base current is implied?</legend><label><input type="radio" name="q4" value="A"> A. 100 mA</label><label><input type="radio" name="q4" value="B"> B. 0.1 mA</label><label><input type="radio" name="q4" value="C"> C. 10 mA</label><label><input type="radio" name="q4" value="D"> D. 1 mA</label><p hidden>Answer D. 10 mA / 10 = 1 mA; actual saturation must be checked against data and drive.</p></fieldset>
+<fieldset data-answer="B"><legend>5. With a MOSFET gate at 5 V and source at 4 V relative to the same reference, what is its gate-to-source voltage?</legend><label><input type="radio" name="q5" value="A"> A. 9 V</label><label><input type="radio" name="q5" value="B"> B. 1 V</label><label><input type="radio" name="q5" value="C"> C. 5 V</label><label><input type="radio" name="q5" value="D"> D. −1 V</label><p hidden>Answer B. V<sub>G</sub> − V<sub>S</sub> = 5 − 4 = 1 V.</p></fieldset>
+<fieldset data-answer="C"><legend>6. A MOSFET has a threshold specification of 1–2 V. The controller uses 3.3 V. What should be checked before using it for a load?</legend><label><input type="radio" name="q6" value="A"> A. Use it immediately: threshold is lower than 3.3 V.</label><label><input type="radio" name="q6" value="B"> B. Only the package size.</label><label><input type="radio" name="q6" value="C"> C. Guaranteed ON-resistance at the actual drive, load ratings and thermal conditions.</label><label><input type="radio" name="q6" value="D"> D. Only the gate's resistance on a multimeter.</label><p hidden>Answer C. Threshold does not establish low ON resistance at operating current.</p></fieldset>
+<fieldset data-answer="A"><legend>7. A hypothetical fully enhanced MOSFET conducts 2 A and has 50 mΩ ON resistance at the operating condition. What is the estimated conduction loss?</legend><label><input type="radio" name="q7" value="A"> A. 0.20 W</label><label><input type="radio" name="q7" value="B"> B. 0.10 W</label><label><input type="radio" name="q7" value="C"> C. 2 W</label><label><input type="radio" name="q7" value="D"> D. 200 W</label><p hidden>Answer A. 50 mΩ = 0.050 Ω; 2² × 0.050 = 0.20 W.</p></fieldset>
+<fieldset data-answer="D"><legend>8. A flyback diode is connected across a DC relay coil driven by a low-side N-channel MOSFET. Which description is correct?</legend><label><input type="radio" name="q8" value="A"> A. It is forward-biased during normal ON operation.</label><label><input type="radio" name="q8" value="B"> B. Its anode belongs at the supply positive terminal.</label><label><input type="radio" name="q8" value="C"> C. It is unnecessary if the logic pin works.</label><label><input type="radio" name="q8" value="D"> D. Its cathode is at the positive rail and it provides a coil-current path at switch-off.</label><p hidden>Answer D. Diode blocks normal ON supply; freewheels after turn-off.</p></fieldset>
+<fieldset data-answer="B"><legend>9. An ideal voltage across a resistive load changes between 0 V and 5 V with 60% duty cycle. What is the average voltage?</legend><label><input type="radio" name="q9" value="A"> A. 5 V</label><label><input type="radio" name="q9" value="B"> B. 3 V</label><label><input type="radio" name="q9" value="C"> C. 0.6 V</label><label><input type="radio" name="q9" value="D"> D. 8.3 V</label><p hidden>Answer B. 0.60 × 5 = 3 V for ideal two-level waveform.</p></fieldset>
+<fieldset data-answer="C"><legend>10. In the approved low-side resistive trainer, the OFF command gives G–S = 0 V but drain ≈0.05 V; 5 V supply and intact load are confirmed. What is the best next step?</legend><label><input type="radio" name="q10" value="A"> A. Replace the controller immediately.</label><label><input type="radio" name="q10" value="B"> B. Force the gate higher.</label><label><input type="radio" name="q10" value="C"> C. Isolate power and check for an unwanted return path or damaged switch.</label><label><input type="radio" name="q10" value="D"> D. Bypass the protection and see whether the circuit works.</label><p hidden>Answer C. The measurements imply unexpected conduction but not a unique failed part.</p></fieldset>
+<button>Check answers</button> <button type="reset">Reset assessment</button><p role="status" tabindex="-1" id="score"></p></form>
+</section>
+<section class="lesson" id="summary" data-index="12" data-minutes="0"><div class="section-meta">CHAPTER RESOURCES</div><h2>Chapter summary</h2>
+<table id="recap"><thead><tr><th>Situation</th><th>Reasoning to retain</th></tr></thead><tbody><tr><td>Controller says ON, load fails</td><td>Follow supply → command → driver → load → return; confirm response.</td></tr><tr><td>BJT needs sufficient drive</td><td>A small base current controls a collector power path. Active gain is not saturated drive sizing.</td></tr><tr><td>MOSFET gate appears high</td><td>Measure G–S, not just G-to-ground. Threshold is not an ON-resistance guarantee.</td></tr><tr><td>Output appears low</td><td>A low-side ON node is normally near return; measure across the load.</td></tr><tr><td>Driver gets hot</td><td>Check current, voltage drop, conduction/switching loss and thermal conditions.</td></tr><tr><td>Inductive load switches OFF</td><td>Stored magnetic energy needs a suitable controlled path.</td></tr><tr><td>PWM changes</td><td>Duty changes time at ON voltage; the load response is not necessarily linear.</td></tr><tr><td>Motor reverses</td><td>H-bridge controls opposite polarities; prohibit same-leg conduction.</td></tr><tr><td>Meter suggests a short/open</td><td>Isolate first; confirm circuit context and actual device before replacing it.</td></tr></tbody></table>
+<p><strong>Essential equations for recall:</strong></p>
+<table id="formulas"><thead><tr><th>Quantity</th><th>Formula</th></tr></thead><tbody><tr><td>BJT active current estimate</td><td>I<sub>C</sub> ≈ β I<sub>B</sub> (active only)</td></tr><tr><td>LED load current</td><td>I<sub>L</sub> ≈ (V<sub>S</sub> − V<sub>F</sub> − V<sub>CE(sat)</sub>)/R<sub>L</sub> (saturated, forward LED)</td></tr><tr><td>Estimated forced base drive</td><td>I<sub>B,target</sub> = I<sub>C</sub>/β<sub>forced</sub>; R<sub>B</sub> ≈ (V<sub>cmd</sub> − V<sub>BE</sub>)/I<sub>B,target</sub> (allow for pull-down)</td></tr><tr><td>MOSFET control voltage</td><td>V<sub>GS</sub> = V<sub>G</sub> − V<sub>S</sub></td></tr><tr><td>ON conduction estimates</td><td>P<sub>CE</sub> ≈ V<sub>CE(sat)</sub> I<sub>C</sub>; V<sub>DS</sub> ≈ I<sub>D</sub> R<sub>DS(on)</sub>; P<sub>cond</sub> ≈ I<sub>D</sub>² R<sub>DS(on)</sub></td></tr><tr><td>Duty and frequency</td><td>D = t<sub>on</sub>/T; f = 1/T</td></tr><tr><td>Ideal pulse average</td><td>V<sub>avg</sub> = D V<sub>supply</sub></td></tr><tr><td>Safe current inference</td><td>I = V<sub>R</sub>/R for a known intact resistor</td></tr></tbody></table>
+<p>All calculations are context-dependent approximations. A reading must be interpreted against the actual circuit, reference, load and source.</p>
+<p><strong>Connection to Chapter 6:</strong> The next chapter, Signals, Waveforms and Advanced Measurement, develops how to observe amplitude, time, frequency and signal behaviour. PWM and finite switching edges are the bridge from today's DC tests to that topic.</p>
+</section>
+<section class="lesson" id="references" data-index="13" data-minutes="0"><div class="section-meta">CHAPTER RESOURCES</div><h2>Textbook and technical references</h2>
+<p>Printed pages and extract indices differ. Source verification status follows the chapter register.</p><p class="ref"><strong>R1</strong> · B. L. Theraja and A. K. Theraja, <em>A Textbook of Electrical Technology</em>, Vol. I: Basic Electrical Engineering, first multicolour edition, S. Chand, 2005, ISBN 81 − 219 − 2440 − 5. §§3.1–3.2, printed p. 176 (extract PDF p. 181), electrical heating; §7.9 and Example 7.8, printed pp. 304–305 (extract PDF pp. 309–310), inductance and stored energy. Verified against supplied extract. Vol. I is not a transistor-design textbook; Vol. IV is recommended separately, not checked.</p>
+<p class="ref"><strong>R2</strong> · <em>Modern Refrigeration and Air Conditioning</em>, 20th ed., Goodheart-Willcox, 2017. Chapter 12 §12.5.2, printed p. 283 (extract PDF p. 1), electromagnets in relays, motors and solenoids. Verified against supplied extract; not a source for transistor datasheet values.</p>
+<p class="ref"><strong>R3</strong> · Thomas L. Floyd et al., <em>Electronic Devices (Conventional Current Version)</em>, 10th ed., Pearson, ISBN 9780134414447. <a href="https://www.pearson.com/en-us/subject-catalog/p/electronic-devices-conventional-current-version/P200000001047/9780134414447">https://www.pearson.com/en-us/subject-catalog/p/electronic-devices-conventional-current-version/P200000001047/9780134414447</a> Publisher TOC confirms Chapters 4–6 (BJT, bias, amplifiers) and 8–9 (FETs, amplifiers/switching). Recommended textbook reading; full section text and printed claim-specific pages not reviewed.</p>
+<p class="ref"><strong>R4</strong> · onsemi, <em>2N3904 — NPN General-Purpose Amplifier</em>, 2N3904/D, October 2024 Rev. 3. <a href="https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf">https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf</a> Datasheet pp. 1–2, maximum ratings, package/pin assignments and ON characteristics; 0.2 V max V<sub>CE(sat)</sub> at I<sub>C</sub>=10 mA, I<sub>B</sub>=1 mA, stated test context. Verified. Use exact actual manufacturer/package.</p>
+<p class="ref"><strong>R5</strong> · Infineon, IRLZ44N manufacturer product page. <a href="https://www.infineon.com/part/IRLZ44N">https://www.infineon.com/part/IRLZ44N</a> Product details: V<sub>GS</sub>(th) 1–2 V, R<sub>DS(on)</sub> maxima 35 mΩ at 4.5 V and 22 mΩ at 10 V. Verified product-page values; full datasheet pinout, current/test/temperature conditions must be verified before lab. No guaranteed 3.3 V resistance inferred.</p>
+<p class="ref"><strong>R6</strong> · Texas Instruments, <em>Selecting the Optimized Power MOSFET for Boost Device TPS61287</em>, Rev. B. <a href="https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf">https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf</a> §2, key parameters: conduction loss, gate drive/charge and switching loss. Verified public application note excerpt; boost-circuit ratings are not general design rules.</p>
+<p class="ref"><strong>R7</strong> · Texas Instruments, <em>Faster Switching of Large Inductive Loads in Digital Output Modules</em>, SNVAA45. <a href="https://www.ti.com/document-viewer/lit/html/snvaa45">https://www.ti.com/document-viewer/lit/html/snvaa45</a> Introduction: inductive energy release, freewheeling/clamping and release-time trade-off. Verified; our low-side schematic is original.</p>
+<p class="ref"><strong>R8</strong> · Fluke, <em>87V MAX Users Manual</em>, “Diode Tests”, printed pp. 19–20. <a href="https://media.fluke.com/d6882a66-83b2-4309-9ea7-b10800c2b791_original%20file.pdf">https://media.fluke.com/d6882a66-83b2-4309-9ea7-b10800c2b791_original%20file.pdf</a> Manufacturer manual verified power removal, junction test and parallel-path limitations. The actual classroom meter must be confirmed separately.</p>
+<p class="ref"><strong>R9</strong> · All About Circuits, <em>Electronics Textbook</em>, Semiconductors, “The Bipolar Junction Transistor (BJT) as a Switch” and “The Common-emitter Amplifier”. <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt/">https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt/</a> ; <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/">https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/</a> Online sections checked for switching vs amplification and common-emitter context. No copied figures or exercises.</p>
+<p class="ref"><strong>R10</strong> · All About Circuits, <em>Electronics Textbook</em>, Semiconductors, “Insulated-gate Field-effect Transistors (MOSFET)”. <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-2/insulated-gate-field-effect-transistors-mosfet/">https://www.allaboutcircuits.com/textbook/semiconductors/chpt-2/insulated-gate-field-effect-transistors-mosfet/</a> Enhancement-mode channel and gate charging concepts checked. No fixed gate voltage or safe load ratings inferred.</p>
+<p class="ref"><strong>R11</strong> · Vishay, <em>1N4001–1N4007 General Purpose Plastic Rectifier</em>, family datasheet. <a href="https://www.vishay.com/docs/88503/1n4001.pdf">https://www.vishay.com/docs/88503/1n4001.pdf</a> Manufacturer describes freewheeling use. Checked as background only; no specific diode is mandated for the conceptual coil; selection depends on actual load and switching frequency.</p>
+<details class="further"><summary>Optional technical reference · untimed and unassessed</summary><table id="extra"><thead><tr><th>Principle</th><th>Additional interpretation</th></tr></thead><tbody><tr><td>BJT current balance</td><td>I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub> for NPN conventional-current magnitudes. Gain and bias are operating-point dependent; cutoff/active/saturation are not fixed voltage thresholds.</td></tr><tr><td>Darlington pair</td><td>Higher effective current gain, commonly larger input and saturated voltage drops; verify internal resistors/diodes.</td></tr><tr><td>Other field-effect transistors</td><td>JFET and depletion-mode MOSFETs can be normally conducting at zero drive; do not assume all FETs are enhancement-mode. IGBTs are another power switching device, treated conceptually here.</td></tr><tr><td>MOSFET operating regions</td><td>In an ON switch, seek low-resistance ohmic/triode operation, not the MOSFET's saturation region used for current-source/amplifier analysis. MOSFET saturation and BJT saturation are different concepts.</td></tr><tr><td>Gate charge</td><td>Approximate average driver charge current I ≈ Q<sub>g</sub> f for one charging event per cycle; gate-drive supply power ≈ Q<sub>g</sub> V<sub>drive</sub> f. Peak drive current and actual charge depend on conditions; the formula is not a replacement for driver selection.</td></tr><tr><td>Transition loss</td><td>For simplified linear overlap, P<sub>sw</sub> ≈ ½ V I (t<sub>r</sub> + t<sub>f</sub>) f; ignores reverse recovery, capacitance and detailed switching waveforms.</td></tr><tr><td>PWM resistive load</td><td>V<sub>RMS</sub> = V<sub>S</sub> √D and P<sub>avg</sub> = D V<sub>S</sub>²/R for ideal 0/V<sub>S</sub> voltage applied to a constant resistor, not a generic motor model.</td></tr><tr><td>Inductor energy</td><td>W<sub>L</sub> = ½ L I² (J) for constant L; v<sub>L</sub> = L di/dt (passive sign convention). Clamp energy and repetition matter.</td></tr><tr><td>Thermal</td><td>ΔT ≈ P R<sub>θ</sub> in an appropriate steady-state thermal model; effective thermal path depends on mounting, airflow and board. Check safe operating area and transient limits.</td></tr><tr><td>Driver interfaces</td><td>Level shifter, dedicated driver, optocoupler or integrated bridge may be preferable to discrete switching where isolation, speed, fault sensing or protection is required. Optical signal isolation alone does not certify safe mains separation.</td></tr><tr><td>Pulse circuit preview</td><td>Transistors can form timing/switching stages using RC networks (Chapter 3), including monostable circuits. The final project covers approved implementation later.</td></tr></tbody></table></details>
+</section>
+<footer>Practical Electronics · Chapter 05 · <a href="../04/index.html">Return to Chapter 4</a></footer></main></div><div class="present-bar" hidden><button id="prev" type="button">← Previous</button><span id="page-count" aria-live="polite"></span><button id="next" type="button">Next →</button></div>
+<script src="../../assets/lesson.js"></script><script src="switching.js"></script></body></html>

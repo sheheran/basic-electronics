@@ -1,0 +1,27 @@
+.demo h4 {margin:1.4rem 0 .4rem;padding-top:1rem;border-top:1px solid #456275}
+.demo button {margin:.7rem .5rem .4rem 0}
+.demo input:focus-visible,.demo select:focus-visible,.demo button:focus-visible {outline-color:#ffca73}
+.demo input:disabled {opacity:.65}
+.demo .controls {margin-bottom:1rem}
+.resistor {display:flex;justify-content:space-around;align-items:center;margin:2.2rem auto;width:70%;max-width:360px;height:54px;border-radius:22px;background:#efd9ae;position:relative}
+.resistor::before,.resistor::after {content:"";position:absolute;height:5px;width:20%;background:#adc2d5}
+.resistor::before {right:100%}
+.resistor::after {left:100%}
+.resistor span {width:7%;height:100%}
+.resistor span:last-child {margin-left:13%}
+#smd-status {display:block;color:var(--mint)}
+.screen {background:#071d2b;border:1px solid #456275;margin-top:1rem;border-radius:8px}
+.screen svg {width:100%;max-width:660px;margin:auto}
+.screen text {font:15px system-ui;fill:#e1edf5;text-anchor:middle}
+.meter {border:2px solid #63849a;border-radius:16px;background:#1d3c50;padding:18px;max-width:360px;margin:auto;text-align:center}
+#lcd {border-radius:6px;background:#c6e7d8;color:#122f32;font:700 clamp(1rem,5vw,2.1rem) monospace;padding:12px}
+#ports {padding-top:12px;font-weight:650}
+#demo-2 label {display:block}
+#demo-2 input {display:block}
+#fig-1 svg {max-height:none}
+#s-3-12 table:last-of-type td {height:3.2em}
+@media(max-width:580px){
+  .screen {margin-inline:-9px}
+  .screen text {font-size:20px}
+  .demo .controls {grid-template-columns:1fr}
+}

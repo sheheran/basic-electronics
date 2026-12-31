@@ -1,0 +1,3 @@
+.demo .plot .focus-part :is(path,rect,circle) {stroke:#c24812;stroke-width:3}
+.demo .plot .focus-part text {fill:#98340d;font-weight:700}
+.demo .plot .dim {opacity:.3}

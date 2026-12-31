@@ -1,0 +1,24 @@
+.context,.boundary,.worked {padding:1em;background:#eef5fc;border-left:4px solid #195f9f}
+.boundary {background:#eaf7f2;border-color:#08745b}
+.worked {background:#fff5de;border-color:#ab6315}
+.lesson figure svg {min-width:610px;max-height:none}
+.intro table {display:table}
+.demo label,.demo output,.demo meter {margin:.7em 0}
+.demo select {max-width:100%;width:100%;font:inherit;white-space:normal}
+.demo meter {display:block;width:100%;height:1.5em}
+.demo svg {width:100%}
+#d4.risk output {border:2px dashed #ffb68b;padding:.7em;color:#ffdabf}
+#quiz fieldset {min-width:0;border:1px solid var(--line);padding:1em;margin:1.5em 0}
+#quiz legend,summary,#score {font-weight:700}
+#quiz label {display:block;cursor:pointer;padding:.55em;border-radius:5px}
+#quiz label:has(:checked) {background:#e3f2fc}
+#quiz fieldset p {color:#155544}
+summary {color:#195f9f;cursor:pointer;padding:1em 0}
+#diagnoses tbody td:last-child {background:#eff7f5}
+#station-a td,#station-bc td,#station-d td {height:3em}
+@media print {
+ .lesson figure svg {min-width:0}
+ .demo,#quiz button,#quiz fieldset p,#score {display:none}
+ details::details-content {content-visibility:visible}
+}
+#route {border:1px solid #81c4ca;border-radius:6px;padding:.7em;text-align:center;font-weight:700}
