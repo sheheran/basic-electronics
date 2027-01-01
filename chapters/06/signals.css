@@ -1,0 +1,18 @@
+.demo label,#quiz label {display:block;padding:.5em 0}
+.demo select,.demo input,textarea {width:100%;max-width:100%}
+.demo svg {width:100%;margin:1em 0}
+.demo output {display:block;color:#a8f4d8;min-height:3em;margin:1em 0}
+.lesson figure svg {min-width:520px}
+figure {overflow-x:auto}
+#quiz fieldset {min-width:0;margin:1em 0;padding:1em;border:1px solid #adbdc9}
+#quiz legend,summary {font-weight:bold}
+#followup {border-left:4px solid #08745b;padding:0 1em}
+@media print {[data-web-only],#quiz button,#score {display:none}}
+.capture {overflow-x:auto}
+.capture svg {min-width:520px}
+@media(max-width:730px) {
+  .capture::before {content:"Scroll across the trace →";display:block;font-size:.9em;color:#cde3eb}
+}
+.demo .capture.plot {background:#102738;color:#f2f8ff}
+.demo .capture.plot svg {min-width:520px}
+.demo .capture.plot:not([hidden])::before {color:#cde3eb}

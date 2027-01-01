@@ -1,0 +1,19 @@
+.course-menu {background:#fff;border:1px solid #bdcedd;border-radius:10px;color:#183a55}
+.course-menu summary {cursor:pointer;overflow-wrap:anywhere;padding:.65rem .7rem}
+.course-menu > summary {font-weight:800;background:#eaf2f8;border-radius:10px}
+.course-chapter {border-top:1px solid #dbe6ef}
+.course-chapter summary span {font-weight:700}
+.course-chapter summary small {display:block;color:#45637a;margin:.3rem 0 0 1rem}
+.course-chapter > div {padding:0 .6rem .55rem}
+.course-chapter > div > p {font-size:.83rem;margin:.1rem .5rem .6rem}
+.course-chapter > div > a {display:block;margin:.15rem .5rem .45rem}
+.course-menu nav {display:block}
+.course-menu nav a {padding:.45rem .5rem}
+.course-completion {background:#e7f3ed;border:1px solid #a9c9b8;border-radius:10px;color:#153c2b;margin:1.3rem 0;padding:1.2rem}
+.course-completion h2,#course-welcome h2 {font-size:1.25rem;margin:0 0 .35rem}
+#course-welcome:not(:empty) {border:1px solid #afc8dd;border-radius:10px;margin:1.2rem 0;padding:1rem}
+.hero #course-welcome p {font-size:1rem;margin:.4rem 0}
+.presenting .course-completion {display:none}
+@media print {.course-completion,#course-welcome {display:none}}
+.hero:has(#course-welcome:not(:empty)) > .start {display:none}
+#course-welcome > a {display:inline-block;border-radius:6px;background:#195d93;color:#fff;font-weight:700;padding:.55rem .85rem;text-decoration:none}
